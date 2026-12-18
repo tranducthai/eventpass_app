@@ -37,6 +37,6 @@ class Config {
     final api = Uri.parse(apiBase);
     if (!u.hasScheme) return api.resolve(url).toString();
     if (u.host != 'localhost' && u.host != '127.0.0.1') return url;
-    return u.replace(scheme: api.scheme, host: api.host, port: api.hasPort ? api.port : null).toString();
+    return u.replace(scheme: api.scheme, host: api.host, port: api.port).toString();
   }
 }

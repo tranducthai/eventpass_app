@@ -36,7 +36,7 @@ class Auth extends ChangeNotifier {
 
   Future<void> load() async {
     try {
-      final raw = await _storage.read(key: _key);
+      final raw = await _storage.read(key: _key).timeout(const Duration(seconds: 8));
       if (raw != null) _session = asJ(jsonDecode(raw));
     } catch (_) {
       _session = null; // unreadable (e.g. restored on another device): sign in again
@@ -45,7 +45,7 @@ class Auth extends ChangeNotifier {
 
   Future<void> save(J session, {bool refreshed = false}) async {
     _session = session;
-    await _persist();
+    _persist();
     if (refreshed) return; // same person, new tokens: nothing on screen changes
     queries.invalidateAll();
     notifyListeners();
@@ -54,21 +54,20 @@ class Auth extends ChangeNotifier {
   Future<void> clear({String? flash}) async {
     _session = null;
     _flash = flash;
-    await _persist();
+    _persist();
     queries.reset();
     notifyListeners();
   }
 
-  Future<void> _persist() async {
-    try {
-      if (_session == null) {
-        await _storage.delete(key: _key);
-      } else {
-        await _storage.write(key: _key, value: jsonEncode(_session));
-      }
-    } catch (e) {
-      debugPrint('Could not store the session: $e');
-    }
+  Future<void> _writes = Future.value();
+
+  /// Written in the background, in order: the phone's secure storage can be slow, and signing in must not wait for it.
+  void _persist() {
+    final value = _session == null ? null : jsonEncode(_session);
+    _writes = _writes
+        .then((_) => value == null ? _storage.delete(key: _key) : _storage.write(key: _key, value: value))
+        .timeout(const Duration(seconds: 15))
+        .then((_) {}, onError: (Object e) => debugPrint('Could not store the session: $e'));
   }
 
   String? takeFlash() {

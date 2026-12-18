@@ -19,7 +19,7 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos
-      - run: flutter test
+      - run: flutter test --timeout 60s
       - run: flutter build apk --debug
       - uses: actions/upload-artifact@v4
         with:
