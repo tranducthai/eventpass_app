@@ -30,7 +30,6 @@ flutter run --dart-define-from-file=env/local.json
 | `NOTIFICATION_WS_URL` | Socket thông báo | `https://ws-notify.DOMAIN` |
 | `EVENT_WS_URL` | Socket trạng thái ghế | `https://ws-event.DOMAIN` |
 | `CUSTOMER_URL` | Website người mua (link chia sẻ, trang quay về sau thanh toán) | `https://DOMAIN` |
-| `GOOGLE_LOGIN` | Hiện nút đăng nhập Google | `false` |
 
 ## Cấu trúc
 
@@ -47,12 +46,11 @@ assets/editor.html  trình soạn thảo phần giới thiệu sự kiện
 
 ## Đăng nhập Google
 
-Nút này đang **ẩn**, vì backend chỉ trả kết quả đăng nhập về `FRONTEND_URL` hoặc `ORGANIZATION_URL` (website).
-App đã viết sẵn phần của mình: mở `/user/auth/google?return_to=eventpass://oauth` và chờ `eventpass://oauth?code=…` (hoặc `?loi=…`),
-rồi đổi mã tại `POST /user/auth/oauth/exchange`.
+App hỏi server tại `GET /user/auth/google/app/status`; server nào có hỗ trợ thì nút "Tiếp tục với Google" mới hiện (không cần build lại app).
 
-Để bật: cho `oauth.controller.ts` của user-service chấp nhận `return_to=eventpass://oauth`, sau đó build với `--dart-define=GOOGLE_LOGIN=true`.
-Trong lúc chờ, người chỉ có tài khoản Google vẫn vào được app bằng cách đặt mật khẩu qua "Quên mật khẩu".
+Khi bấm, app mở `/user/auth/google/app?challenge=…` trong trình duyệt và nhận lại `eventpass://oauth?code=…` (hoặc `?loi=…`),
+rồi đổi mã tại `POST /user/auth/oauth/exchange` kèm `verifier`. Chỉ app đã bắt đầu đăng nhập mới có `verifier`, nên app khác
+chặn được mã cũng không dùng được. Phần server nằm ở `oauth.controller.ts` của user-service và trang `/oauth/callback` của web.
 
 ## Mở link của website bằng app
 

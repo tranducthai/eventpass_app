@@ -1,7 +1,7 @@
 name: eventpass
 description: EventPass - mua vé sự kiện và quản lý sự kiện cho nhà tổ chức.
 publish_to: none
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.10.0
@@ -15,6 +15,7 @@ dependencies:
   # The version Flutter itself pins.
   intl: any
 
+  crypto: ^3.0.0
   http: ^1.2.0
   # 18 and later draw with material_ui; this app uses flutter/material.dart.
   go_router: ^17.0.0

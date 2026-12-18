@@ -23,19 +23,20 @@ class Config {
   /// The buyers' website.
   static String get customerUrl => _web.isNotEmpty ? _web : 'https://$domain';
 
-  /// Google sign-in needs a small backend change first (see README, "Đăng nhập Google").
-  static const googleLogin = bool.fromEnvironment('GOOGLE_LOGIN');
   static const oauthScheme = 'eventpass';
 
   static const supportEmail = 'support@eventpass.vn';
   static const supportPhone = '1900 0000';
 
-  /// Images uploaded by a local backend are stored as http://localhost:4000/…, which a phone or an
-  /// emulator can't open: point them at the host the API is reached on.
+  /// The server keeps uploaded images as paths (/event/media/files/…), which a browser completes with the site's
+  /// own address. A local backend keeps http://localhost:4000/… instead, which a phone can't open. Both are read
+  /// from the host the API is on.
   static String mediaUrl(String url) {
     final u = Uri.tryParse(url);
-    if (u == null || (u.host != 'localhost' && u.host != '127.0.0.1')) return url;
+    if (u == null) return url;
     final api = Uri.parse(apiBase);
+    if (!u.hasScheme) return api.resolve(url).toString();
+    if (u.host != 'localhost' && u.host != '127.0.0.1') return url;
     return u.replace(scheme: api.scheme, host: api.host, port: api.hasPort ? api.port : null).toString();
   }
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show HandshakeException, SocketException;
 
 import 'package:http/http.dart' as http;
 
@@ -35,6 +36,10 @@ class ApiException implements Exception {
 String errorText(Object? err, [String? fallback]) {
   if (err is FormError) return err.message;
   if (err is ApiException && err.message != null) return err.message!;
+  // Never reached the server: "wrong password" would send people looking in the wrong place.
+  if (err is http.ClientException || err is SocketException || err is TimeoutException || err is HandshakeException) {
+    return tr('Không kết nối được máy chủ — kiểm tra mạng rồi thử lại.');
+  }
   return fallback ?? tr('Đã có lỗi xảy ra, vui lòng thử lại.');
 }
 

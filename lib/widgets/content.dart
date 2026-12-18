@@ -18,8 +18,7 @@ class RichContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => HtmlWidget(
-        // Images stored by a local backend carry a localhost address.
-        legacyTextToHtml(text).replaceAllMapped(RegExp(r'src="(http://localhost[^"]*)"'), (m) => 'src="${Config.mediaUrl(m[1]!)}"'),
+        legacyTextToHtml(text).replaceAllMapped(RegExp(r'src="([^"]*)"'), (m) => 'src="${Config.mediaUrl(m[1]!)}"'),
         textStyle: TextStyle(fontSize: size, height: 1.55, color: C.ink700),
         customStylesBuilder: (e) => switch (e.localName) {
           'h1' => {'font-size': '22px', 'font-weight': '800'},

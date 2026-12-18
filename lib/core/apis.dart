@@ -23,7 +23,11 @@ class AuthApi {
 
   /// { email, accountType, alreadyConfirmed }
   Future<J> verifySignup(String token) async => asJ(await api.post('/user/auth/register/verify', {'token': token}));
-  Future<J> oauthExchange(String code) async => asJ(await api.postAnonymous('/user/auth/oauth/exchange', {'code': code}));
+  Future<J> oauthExchange(String code, String verifier) async =>
+      asJ(await api.postAnonymous('/user/auth/oauth/exchange', {'code': code, 'verifier': verifier}));
+
+  /// Whether this server can sign the app in with Google.
+  Future<bool> googleAvailable() async => asJ(await api.get('/user/auth/google/app/status'))['enabled'] == true;
   Future<void> forgotPassword(String email) => api.post('/user/auth/forgot-password', {'email': email});
   Future<void> resetPassword(String token, String newPassword) =>
       api.post('/user/auth/reset-password', {'token': token, 'newPassword': newPassword});

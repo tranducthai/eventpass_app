@@ -208,26 +208,27 @@ class _EventPassAppState extends State<EventPassApp> with WidgetsBindingObserver
             supportedLocales: [for (final l in languages.keys) Locale(l)],
             localizationsDelegates: GlobalMaterialLocalizations.delegates,
             routerConfig: _router,
-            // Every visible text is looked up while building: a new language rebuilds all screens in place.
-            builder: (context, child) => _Relocalized(lang: i18n.lang, child: child ?? const SizedBox.shrink()),
+            // Screens read the language and the account while building: when either changes, all of them (also the
+            // ones behind the current page) are built again in place.
+            builder: (context, child) => _RebuildAll(when: '${i18n.lang}/${auth.userId}', child: child ?? const SizedBox.shrink()),
           );
         },
       );
 }
 
-class _Relocalized extends StatefulWidget {
-  final String lang;
+class _RebuildAll extends StatefulWidget {
+  final String when;
   final Widget child;
-  const _Relocalized({required this.lang, required this.child});
+  const _RebuildAll({required this.when, required this.child});
   @override
-  State<_Relocalized> createState() => _RelocalizedState();
+  State<_RebuildAll> createState() => _RebuildAllState();
 }
 
-class _RelocalizedState extends State<_Relocalized> {
+class _RebuildAllState extends State<_RebuildAll> {
   @override
-  void didUpdateWidget(_Relocalized old) {
+  void didUpdateWidget(_RebuildAll old) {
     super.didUpdateWidget(old);
-    if (old.lang == widget.lang) return;
+    if (old.when == widget.when) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       void rebuild(Element e) {
         e.markNeedsBuild();

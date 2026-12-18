@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+import '../core/config.dart';
 import '../core/rich_text.dart';
 import '../core/query.dart';
 import '../core/theme.dart';
@@ -74,6 +75,7 @@ class _RichEditorPageState extends State<RichEditorPage> with QueryMixin, Upload
     if (!mounted) return;
     switch (m['type']) {
       case 'ready':
+        _call('setBase', [Config.mediaUrl('/')]);
         _call('setHtml', [widget.initial]);
       case 'save':
         Navigator.pop(context, m['data'] as String);

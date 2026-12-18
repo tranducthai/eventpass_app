@@ -172,6 +172,8 @@
   });
 
   // ---- called by the app ----
+  /** Uploaded images are paths on the server: shown from there, saved unchanged. */
+  window.setBase = (url) => { const b = document.createElement("base"); b.href = url; document.head.append(b); };
   window.setHtml = (html) => { doc.innerHTML = html; };
   window.setImages = (on) => { document.getElementById("image").disabled = !on; document.getElementById("image").style.opacity = on ? 1 : 0.3; };
   window.insertImage = (src, alt) => {

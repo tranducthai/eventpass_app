@@ -1,5 +1,8 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:math';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
 import 'package:go_router/go_router.dart';
@@ -50,6 +53,7 @@ const _oauthErrors = {
   'oauth_email_chua_xac_minh': 'Email của tài khoản Google này chưa được xác minh.',
   'oauth_email_da_ton_tai': 'Email này đã có tài khoản — hãy đăng nhập bằng mật khẩu hoặc Google.',
   'oauth_tai_khoan_bi_khoa': 'Tài khoản này đã bị khóa.',
+  'oauth_tai_khoan_cho_xoa': 'Tài khoản này đang chờ xóa',
 };
 
 /// Buyers and organizers sign in with different accounts (two sites on the web, one switch here).
@@ -144,7 +148,7 @@ class _LoginScreenState extends State<LoginScreen> with ActionMixin {
                 12.h,
                 Btn(tr('Đăng nhập'), expand: true, busy: busy, onTap: _email.trim().isEmpty || _password.isEmpty ? null : _login),
                 if (_pendingDeletion) ...[14.h, _PendingDeletion(email: _email, date: _deletionDate)],
-                if (Config.googleLogin && !_organizer) _GoogleButton(onDone: _done),
+                if (!_organizer) _GoogleButton(onDone: _done),
               ]),
             ),
           ),
@@ -167,14 +171,20 @@ class _GoogleButton extends StatefulWidget {
   State<_GoogleButton> createState() => _GoogleButtonState();
 }
 
-class _GoogleButtonState extends State<_GoogleButton> with ActionMixin {
+String _base64Url(List<int> bytes) => base64Url.encode(bytes).replaceAll('=', '');
+
+class _GoogleButtonState extends State<_GoogleButton> with QueryMixin, ActionMixin {
   Future<void> _start() async {
     final ok = await act(() async {
-      const back = '${Config.oauthScheme}://oauth';
+      // Only the app that started the sign-in can use its result: the server gets a hash of this secret now and the
+      // secret itself with the code.
+      final random = Random.secure();
+      final verifier = _base64Url(List.generate(32, (_) => random.nextInt(256)));
+      final challenge = _base64Url(sha256.convert(ascii.encode(verifier)).bytes);
       final String result;
       try {
         result = await FlutterWebAuth2.authenticate(
-          url: '${Config.apiBase}/user/auth/google?return_to=${Uri.encodeComponent(back)}',
+          url: '${Config.apiBase}/user/auth/google/app?challenge=$challenge',
           callbackUrlScheme: Config.oauthScheme,
         );
       } catch (_) {
@@ -183,13 +193,16 @@ class _GoogleButtonState extends State<_GoogleButton> with ActionMixin {
       final q = Uri.parse(result).queryParameters;
       final code = q['code'];
       if (code == null) throw FormError(tr(_oauthErrors[q['loi']] ?? _oauthErrors['oauth']!));
-      await auth.save(await authApi.oauthExchange(code));
+      await auth.save(await authApi.oauthExchange(code, verifier));
     }, fallback: tr('Không thể hoàn tất đăng nhập — vui lòng thử lại.'));
     if (ok) widget.onDone();
   }
 
   @override
-  Widget build(BuildContext context) => Column(children: [
+  Widget build(BuildContext context) {
+    final available = query('google-login', authApi.googleAvailable, staleTime: const Duration(minutes: 5), retries: 0).data ?? false;
+    if (!available) return const SizedBox.shrink();
+    return Column(children: [
         16.h,
         Row(children: [
           const Expanded(child: Divider()),
@@ -200,6 +213,7 @@ class _GoogleButtonState extends State<_GoogleButton> with ActionMixin {
         Btn(tr('Tiếp tục với Google'), kind: BtnKind.secondary, expand: true, busy: busy, icon: Icons.login, onTap: _start),
         ErrorBox(error),
       ]);
+  }
 }
 
 /// The account is waiting to be erased: offers the emailed restore link.
