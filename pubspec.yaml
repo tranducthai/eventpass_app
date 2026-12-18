@@ -1,7 +1,7 @@
 name: eventpass
 description: EventPass - mua vé sự kiện và quản lý sự kiện cho nhà tổ chức.
 publish_to: none
-version: 1.0.2+3
+version: 1.0.3+4
 
 environment:
   sdk: ^3.10.0

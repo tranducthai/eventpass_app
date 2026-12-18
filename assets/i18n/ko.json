@@ -888,7 +888,6 @@
   "Chọn ngân hàng": "은행 선택",
   "Tìm ngân hàng": "은행 검색",
   "Không tìm thấy ngân hàng": "은행을 찾을 수 없습니다",
-  "Đang yêu cầu hoàn tiền": "환불 요청 중",
   "Suất {{time}}": "회차 {{time}}",
   "Đang rút yêu cầu…": "요청 철회 중…",
   "Rút yêu cầu, giữ vé": "요청 철회하고 티켓 유지",
@@ -940,5 +939,7 @@
   "Bạn có thể yêu cầu hủy vé chưa sử dụng tại mục Vé của tôi, đến 3 ngày trước suất diễn, và được hoàn đủ tiền vé sau khi yêu cầu được duyệt; chi tiết xem": "사용하지 않은 티켓은 공연 3일 전까지 내 티켓에서 취소를 요청할 수 있으며, 승인되면 전액 환불됩니다. 자세한 내용은",
   "Có — bạn gửi yêu cầu hủy vé tại mục": "네 —",
   "đến 3 ngày trước suất diễn. Sau khi yêu cầu được duyệt, bạn được hoàn đủ tiền vé vào tài khoản ngân hàng đã cung cấp.": "에서 공연 3일 전까지 취소를 요청하세요. 요청이 승인되면 입력한 은행 계좌로 티켓 금액 전액이 환불됩니다.",
-  "(hoàn đủ tiền vé, đến 3 ngày trước suất diễn) để suất vé được trả lại cho người khác mua.": "(전액 환불, 공연 3일 전까지) 자리는 다른 사람이 구매할 수 있도록 다시 열립니다."
+  "(hoàn đủ tiền vé, đến 3 ngày trước suất diễn) để suất vé được trả lại cho người khác mua.": "(전액 환불, 공연 3일 전까지) 자리는 다른 사람이 구매할 수 있도록 다시 열립니다.",
+  "Quay lại ứng dụng EventPass": "EventPass 앱으로 돌아가기",
+  "Đang yêu cầu hủy": "취소 요청 중"
 }

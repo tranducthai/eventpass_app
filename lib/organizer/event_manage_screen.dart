@@ -229,16 +229,18 @@ class _Sold {
   final String label;
   _Sold(this.order, this.item, this.ticket, this.label);
 
-  /// Booking's view of the ticket: canceled or refunded kills it, whatever ticket-service still says.
-  String? get deadReason => item.canceled
+  /// Booking's view of the ticket, whatever ticket-service still says. A paid ticket is canceled once its money was
+  /// refunded, so both read "Đã hủy".
+  String? get deadReason => item.canceled || item.refunded
       ? 'Đã hủy'
-      : item.refunded
-          ? 'Đã hoàn tiền'
-          : item.transferred
-              ? 'Đã bán lại'
-              : ticket?.status == 'CANCELED'
-                  ? 'Đã hủy'
-                  : null;
+      : item.transferred
+          ? 'Đã bán lại'
+          : ticket?.status == 'CANCELED'
+              ? 'Đã hủy'
+              : null;
+
+  /// Still valid, but its holder asked to cancel and an admin hasn't decided yet.
+  bool get cancelRequested => deadReason == null && item.cancelRequestedAt != null;
 
   _Check get check => deadReason != null
       ? _Check.dead
@@ -285,10 +287,12 @@ class _SoldTicketsState extends State<_SoldTickets> with QueryMixin {
       ..sort((a, b) => b.order.createdAt.compareTo(a.order.createdAt));
     final live = rows.where((r) => r.check != _Check.dead).toList();
     final checked = live.where((r) => r.check == _Check.checked).length;
+    final requested = rows.where((r) => r.cancelRequested).length;
     final needle = _q.trim().toLowerCase();
     final list = rows.where((r) {
       if (_filter == 'checked' && r.check != _Check.checked) return false;
       if (_filter == 'waiting' && r.check != _Check.waiting && r.check != _Check.issuing) return false;
+      if (_filter == 'requested' && !r.cancelRequested) return false;
       return needle.isEmpty ||
           [r.order.fullName, r.order.email, r.order.phone, r.order.orderId, r.label, r.code].any((v) => v?.toLowerCase().contains(needle) ?? false);
     }).toList();
@@ -308,18 +312,23 @@ class _SoldTicketsState extends State<_SoldTickets> with QueryMixin {
                 for (final r in list)
                   [
                     r.code, r.label, r.order.fullName, r.order.email, r.order.phone, r.order.orderId, csvDate(r.order.createdAt),
-                    r.deadReason ?? (r.check == _Check.issuing ? 'Đang xuất vé' : 'Hợp lệ'), csvDate(r.ticket?.checkedInAt), //
+                    r.deadReason ?? (r.check == _Check.issuing ? 'Đang xuất vé' : r.cancelRequested ? 'Hợp lệ · đang yêu cầu hủy' : 'Hợp lệ'), csvDate(r.ticket?.checkedInAt), //
                   ],
               ]),
             ),
           ]),
-          Muted('${live.length} vé hợp lệ · $checked đã check-in · ${live.length - checked} chưa check-in${rows.length > live.length ? ' · ${rows.length - live.length} vé đã hủy' : ''}'),
+          Muted('${live.length} vé hợp lệ · $checked đã check-in · ${live.length - checked} chưa check-in${requested > 0 ? ' · $requested đang yêu cầu hủy' : ''}${rows.length > live.length ? ' · ${rows.length - live.length} vé đã hủy' : ''}'),
           10.h,
           if (live.isNotEmpty) ProgressLine(checked / live.length, color: C.green500),
           14.h,
           Segmented<String>(
             value: _filter,
-            options: [('all', 'Tất cả vé ${rows.length}'), ('checked', 'Đã check-in $checked'), ('waiting', 'Chưa check-in ${live.length - checked}')],
+            options: [
+              ('all', 'Tất cả vé ${rows.length}'),
+              ('checked', 'Đã check-in $checked'),
+              ('waiting', 'Chưa check-in ${live.length - checked}'),
+              if (requested > 0 || _filter == 'requested') ('requested', 'Đang yêu cầu hủy $requested'),
+            ],
             onChanged: (v) => setState(() => _filter = v),
           ),
           10.h,
@@ -332,7 +341,9 @@ class _SoldTicketsState extends State<_SoldTickets> with QueryMixin {
                   ? 'Không có vé nào khớp từ khóa'
                   : _filter == 'checked'
                       ? 'Chưa có vé nào check-in'
-                      : 'Không còn vé nào chưa check-in'),
+                      : _filter == 'requested'
+                          ? 'Không có vé nào đang yêu cầu hủy'
+                          : 'Không còn vé nào chưa check-in'),
             ),
           for (final r in list.take(_shown)) _row(r),
           if (list.length > _shown) Center(child: LinkText('Xem thêm ${list.length - _shown} vé', onTap: () => setState(() => _shown += _page))),
@@ -363,6 +374,7 @@ class _SoldTicketsState extends State<_SoldTickets> with QueryMixin {
             _Check.issuing => const AppBadge('Đang xuất vé'),
             _Check.dead => AppBadge(r.deadReason ?? 'Đã hủy', tone: Tone.danger),
           },
+          if (r.cancelRequested) const Padding(padding: EdgeInsets.only(top: 4), child: AppBadge('Đang yêu cầu hủy', tone: Tone.warning)),
           if (r.ticket?.checkedInAt != null) Muted(formatDateTime(r.ticket!.checkedInAt!), size: 11.5),
         ]),
       ]),

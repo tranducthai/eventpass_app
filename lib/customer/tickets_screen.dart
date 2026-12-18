@@ -42,6 +42,8 @@ class _TicketsScreenState extends State<TicketsScreen> with QueryMixin {
     }
     final ordersQuery = query('orders/mine', bookingApi.myOrders);
     final tickets = query('tickets/mine', () => ticketsApi.mine()).data ?? const <Ticket>[];
+    // Orders with a ticket whose cancel request is waiting for an admin.
+    final requested = {for (final r in query('refund-requests/mine', bookingApi.pendingRefunds, retries: 0).data ?? const <RefundRequest>[]) r.orderId};
     // Membership cards live on their own page; an unpaid order isn't a purchase yet.
     final orders = (ordersQuery.data ?? const <Order>[])
         .where((o) => o.eventId != null && o.status != 'PENDING_PAYMENT' && o.status != 'EXPIRED')
@@ -80,6 +82,7 @@ class _TicketsScreenState extends State<TicketsScreen> with QueryMixin {
       body: PageList(
         onRefresh: () async {
           queries.invalidate('tickets');
+          queries.invalidate('refund-requests');
           await ordersQuery.refetch();
         },
         children: [
@@ -115,7 +118,14 @@ class _TicketsScreenState extends State<TicketsScreen> with QueryMixin {
                     : EmptyState(tr('Bạn chưa có vé nào'),
                         icon: Icons.confirmation_number_outlined, action: Btn(tr('Mua vé ngay'), onTap: () => context.go('/events')))
           else
-            for (final o in visible) _OrderCard(order: o, event: events[o.eventId], byItem: byItem, canceledView: _tab == _Tab.canceled),
+            for (final o in visible) 
+              _OrderCard(
+                order: o,
+                event: events[o.eventId],
+                byItem: byItem,
+                canceledView: _tab == _Tab.canceled,
+                cancelRequested: requested.contains(o.id),
+              ),
         ],
       ),
     );
@@ -126,8 +136,8 @@ class _OrderCard extends StatelessWidget {
   final Order order;
   final EventItem? event;
   final Map<String, Ticket> byItem;
-  final bool canceledView;
-  const _OrderCard({required this.order, required this.event, required this.byItem, required this.canceledView});
+  final bool canceledView, cancelRequested;
+  const _OrderCard({required this.order, required this.event, required this.byItem, required this.canceledView, required this.cancelRequested});
 
   @override
   Widget build(BuildContext context) {
@@ -164,7 +174,10 @@ class _OrderCard extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.all(14),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    canceledView ? AppBadge(tr('Đã hủy'), tone: Tone.danger) : AppBadge(tr(order.statusLabel), tone: order.bought ? Tone.success : Tone.neutral),
+                    Wrap(spacing: 6, runSpacing: 6, children: [
+                      canceledView ? AppBadge(tr('Đã hủy'), tone: Tone.danger) : AppBadge(tr(order.statusLabel), tone: order.bought ? Tone.success : Tone.neutral),
+                      if (cancelRequested && !canceledView) AppBadge(tr('Đang yêu cầu hủy'), tone: Tone.warning),
+                    ]),
                     6.h,
                     Text(e?.title ?? tr('Sự kiện không còn hiển thị'),
                         maxLines: 2,
@@ -317,7 +330,7 @@ class _TicketCard extends StatefulWidget {
 
 class _TicketCardState extends State<_TicketCard> with QueryMixin, ActionMixin {
   void _refresh() {
-    for (final k in ['ticket', 'ticket-refund', 'tickets', 'order', 'orders']) {
+    for (final k in ['ticket', 'ticket-refund', 'refund-requests', 'tickets', 'order', 'orders']) {
       queries.invalidate(k);
     }
   }
@@ -384,7 +397,7 @@ class _TicketCardState extends State<_TicketCard> with QueryMixin, ActionMixin {
         Row(children: [
           Expanded(child: Text(widget.label, style: const TextStyle(fontWeight: FontWeight.w700, color: C.ink900, fontSize: 15))),
           if (pending != null)
-            AppBadge(tr('Đang yêu cầu hoàn tiền'), tone: Tone.warning)
+            AppBadge(tr('Đang yêu cầu hủy'), tone: Tone.warning)
           else if (t.status != 'ISSUED')
             AppBadge(tr(t.statusLabel), tone: t.status == 'CANCELED' ? Tone.danger : Tone.neutral),
         ]),

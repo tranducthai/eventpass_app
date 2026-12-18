@@ -888,7 +888,6 @@
   "Chọn ngân hàng": "选择银行",
   "Tìm ngân hàng": "搜索银行",
   "Không tìm thấy ngân hàng": "未找到银行",
-  "Đang yêu cầu hoàn tiền": "退款申请中",
   "Suất {{time}}": "场次 {{time}}",
   "Đang rút yêu cầu…": "正在撤回申请…",
   "Rút yêu cầu, giữ vé": "撤回申请，保留门票",
@@ -940,5 +939,7 @@
   "Bạn có thể yêu cầu hủy vé chưa sử dụng tại mục Vé của tôi, đến 3 ngày trước suất diễn, và được hoàn đủ tiền vé sau khi yêu cầu được duyệt; chi tiết xem": "您可以在场次开始前 3 天之前，于“我的门票”中申请取消未使用的门票，申请获批后获得全额退款；详情请见",
   "Có — bạn gửi yêu cầu hủy vé tại mục": "可以——您可以在",
   "đến 3 ngày trước suất diễn. Sau khi yêu cầu được duyệt, bạn được hoàn đủ tiền vé vào tài khoản ngân hàng đã cung cấp.": "中于场次开始前 3 天之前提交退票申请。申请获批后，票款将全额退至您提供的银行账户。",
-  "(hoàn đủ tiền vé, đến 3 ngày trước suất diễn) để suất vé được trả lại cho người khác mua.": "（全额退款，场次开始前 3 天截止），名额将重新开放给他人购买。"
+  "(hoàn đủ tiền vé, đến 3 ngày trước suất diễn) để suất vé được trả lại cho người khác mua.": "（全额退款，场次开始前 3 天截止），名额将重新开放给他人购买。",
+  "Quay lại ứng dụng EventPass": "返回 EventPass 应用",
+  "Đang yêu cầu hủy": "已申请退票"
 }

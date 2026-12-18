@@ -180,6 +180,8 @@ class BookingApi {
   Future<TicketRefundInfo> ticketRefund(String ticketId) async => TicketRefundInfo(asJ(await api.get('/booking/orders/tickets/$ticketId/refund')));
   Future<RefundRequest> requestRefund(String ticketId, J body) async =>
       RefundRequest(asJ(await api.post('/booking/orders/tickets/$ticketId/refund-requests', body)));
+  /// The buyer's requests still waiting for an admin.
+  Future<List<RefundRequest>> pendingRefunds() async => listOf(await api.get('/booking/refund-requests/mine'), RefundRequest.new);
   Future<void> withdrawRefund(String id) => api.post('/booking/refund-requests/$id/withdraw');
   Future<List<EventBuyerOrder>> eventBuyers(String eventId) async =>
       listOf(await api.get('/booking/orders/event-buyers', {'eventId': eventId}), EventBuyerOrder.new);

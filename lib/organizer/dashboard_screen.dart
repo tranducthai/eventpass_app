@@ -233,14 +233,11 @@ class _DashboardScreenState extends State<DashboardScreen> with QueryMixin {
       );
 
   Widget _cards(OrganizerStats s) {
-    final issued = s.ticketsSold + s.ticketsCanceled;
     final cards = [
       StatCard('Giao dịch đã thanh toán', formatNumber(s.orders)),
-      StatCard('Vé đã bán', formatNumber(s.ticketsSold), sub: 'Không tính vé đã hủy'),
-      StatCard('Vé đã hủy', formatNumber(s.ticketsCanceled),
-          sub: issued > 0 ? '${formatNumber((s.ticketsCanceled / issued * 1000).round() / 10)}% số vé · không hoàn tiền' : 'Chủ vé tự hủy, không hoàn tiền'),
+      StatCard('Vé đã bán', formatNumber(s.ticketsSold)),
+      StatCard('Vé đã hủy', formatNumber(s.ticketsCanceled)),
       StatCard('Thẻ hội viên đã bán', _eventId.isEmpty ? formatNumber(s.membershipOrders) : '—', sub: _eventId.isEmpty ? null : 'Thẻ không bán theo sự kiện'),
-      StatCard('Số người mua', formatNumber(s.buyers)),
     ];
     return StatGrid(cards);
   }

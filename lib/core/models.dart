@@ -459,6 +459,9 @@ class OrderItem {
   final num price;
   final int quantity;
   final bool refunded, canceled, transferred;
+
+  /// Organizer's list only: the holder asked to cancel and an admin hasn't decided yet. The ticket is still valid.
+  final DateTime? cancelRequestedAt;
   OrderItem(J j)
       : id = j['id'] ?? '',
         ticketTypeId = toStr(j['ticketTypeId']),
@@ -467,7 +470,8 @@ class OrderItem {
         quantity = toIntOrNull(j['quantity']) ?? 1,
         refunded = j['refundedAt'] != null,
         canceled = j['canceledAt'] != null,
-        transferred = j['transferredAt'] != null;
+        transferred = j['transferredAt'] != null,
+        cancelRequestedAt = toDate(j['refundRequestedAt']);
 }
 
 class Order {
@@ -576,12 +580,13 @@ class AppNotification {
 // ------------------------------------------------------------------ refunds
 
 class RefundRequest {
-  final String id, code, status, ticketLabel, bankName, accountLast4;
+  final String id, orderId, code, status, ticketLabel, bankName, accountLast4;
   final num amount;
   final String? rejectReason;
   final DateTime? decidedAt;
   RefundRequest(J j)
       : id = j['id'] ?? '',
+        orderId = j['orderId'] ?? '',
         code = j['code'] ?? '',
         status = j['status'] ?? '',
         ticketLabel = j['ticketLabel'] ?? '',
@@ -649,7 +654,8 @@ class OrganizerStats {
       : orders = toInt(asJ(j['totals'])['orders']),
         buyers = toInt(asJ(j['totals'])['buyers']),
         ticketsSold = toInt(asJ(j['totals'])['ticketsSold']),
-        ticketsCanceled = toInt(asJ(j['totals'])['ticketsCanceled']),
+        // Free tickets given up by their holder, and paid ones whose refund was approved.
+        ticketsCanceled = toInt(asJ(j['totals'])['ticketsCanceled']) + toInt(asJ(j['totals'])['ticketsRefunded']),
         membershipOrders = toInt(asJ(j['totals'])['membershipOrders']),
         series = listOf(j['series'], StatsPoint.new),
         byEvent = listOf(j['byEvent'], StatsByEvent.new),

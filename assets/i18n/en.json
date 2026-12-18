@@ -885,7 +885,6 @@
   "Chọn ngân hàng": "Choose a bank",
   "Tìm ngân hàng": "Search banks",
   "Không tìm thấy ngân hàng": "No bank found",
-  "Đang yêu cầu hoàn tiền": "Refund requested",
   "Suất {{time}}": "Show {{time}}",
   "Đang rút yêu cầu…": "Withdrawing request…",
   "Rút yêu cầu, giữ vé": "Withdraw request, keep ticket",
@@ -937,5 +936,7 @@
   "Bạn có thể yêu cầu hủy vé chưa sử dụng tại mục Vé của tôi, đến 3 ngày trước suất diễn, và được hoàn đủ tiền vé sau khi yêu cầu được duyệt; chi tiết xem": "You can ask to cancel an unused ticket from My tickets until 3 days before its show, and get its full price back once the request is approved; see the",
   "Có — bạn gửi yêu cầu hủy vé tại mục": "Yes — send a cancel request from",
   "đến 3 ngày trước suất diễn. Sau khi yêu cầu được duyệt, bạn được hoàn đủ tiền vé vào tài khoản ngân hàng đã cung cấp.": "until 3 days before the show. Once the request is approved, the full ticket price is refunded to the bank account you gave.",
-  "(hoàn đủ tiền vé, đến 3 ngày trước suất diễn) để suất vé được trả lại cho người khác mua.": "(full refund, until 3 days before the show) so the spot goes back on sale for others."
+  "(hoàn đủ tiền vé, đến 3 ngày trước suất diễn) để suất vé được trả lại cho người khác mua.": "(full refund, until 3 days before the show) so the spot goes back on sale for others.",
+  "Quay lại ứng dụng EventPass": "Back to the EventPass app",
+  "Đang yêu cầu hủy": "Cancel requested"
 }
