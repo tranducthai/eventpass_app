@@ -1,0 +1,154 @@
+{
+ "title": "Câu hỏi thường gặp",
+ "intro": "Những thắc mắc phổ biến khi mua vé, thanh toán và sử dụng vé trên EventPass.",
+ "clauses": [
+  {
+   "title": "Tôi giữ chỗ được bao lâu khi đang thanh toán?",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "Sau khi chọn vé hoặc ghế, hệ thống giữ chỗ cho bạn trong 10 phút. Đồng hồ đếm ngược hiển thị ở trang thanh toán; hết giờ mà chưa thanh toán thì giao dịch bị hủy và ghế được nhả cho người khác."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Thanh toán bằng cách nào?",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "Bạn chuyển khoản ngân hàng theo mã QR và nội dung chuyển khoản hiển thị ở trang thanh toán. Hệ thống tự ghi nhận khi tiền về và phát hành vé cho bạn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tôi đã chuyển khoản nhưng chưa thấy vé?",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "Thường vé xuất hiện sau ít phút. Hãy làm mới trang “Giao dịch của tôi”. Nếu sau 15 phút vẫn chưa có vé, hãy liên hệ hỗ trợ kèm mã giao dịch và ảnh chụp giao dịch."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Vé của tôi nằm ở đâu và vào cổng bằng cách nào?",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "Vào"
+      },
+      {
+       "s": " "
+      },
+      {
+       "k": "Vé của tôi",
+       "to": "/my-tickets"
+      },
+      {
+       "s": " "
+      },
+      {
+       "k": "để xem mã QR của từng vé. Bạn đưa mã QR cho nhân viên soát vé tại cổng; vé đã được quét sẽ không dùng lại được."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tôi có thể hoàn vé không?",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "Không — vé đã mua không được hoàn tiền. Nếu không đi được, bạn có thể hủy vé tại mục"
+      },
+      {
+       "s": " "
+      },
+      {
+       "k": "Vé của tôi",
+       "to": "/my-tickets"
+      },
+      {
+       "s": " "
+      },
+      {
+       "k": "(không hoàn tiền; suất vé được trả lại để người khác mua)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tôi không đi được, có bán lại vé được không?",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "Không. EventPass không hỗ trợ bán lại hay chuyển nhượng vé. Nếu không đi được, bạn có thể hủy vé tại mục"
+      },
+      {
+       "s": " "
+      },
+      {
+       "k": "Vé của tôi",
+       "to": "/my-tickets"
+      },
+      {
+       "s": " "
+      },
+      {
+       "k": "(không hoàn tiền) để suất vé được trả lại cho người khác mua."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tôi quên mật khẩu thì làm sao?",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "Dùng chức năng"
+      },
+      {
+       "s": " "
+      },
+      {
+       "k": "Quên mật khẩu",
+       "to": "/forgot-password"
+      },
+      {
+       "s": " "
+      },
+      {
+       "k": "ở trang đăng nhập; chúng tôi sẽ gửi email hướng dẫn đặt lại mật khẩu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Mỗi tài khoản mua được tối đa bao nhiêu vé?",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "Mỗi sự kiện có thể đặt giới hạn số vé trên mỗi tài khoản. Giới hạn (nếu có) hiển thị ở trang chi tiết sự kiện và được kiểm tra khi bạn đặt vé."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

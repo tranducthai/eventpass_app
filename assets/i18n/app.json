@@ -1,0 +1,21 @@
+{
+  "Yêu thích": {"en": "Saved", "zh": "收藏", "ja": "お気に入り", "ko": "찜"},
+  "Tài khoản": {"en": "Account", "zh": "账户", "ja": "アカウント", "ko": "계정"},
+  "Mỗi lần mua tối đa {{n}} ghế.": {"en": "You can pick up to {{n}} seats per purchase.", "zh": "每次最多可选 {{n}} 个座位。", "ja": "1回の購入で選べる座席は{{n}}席までです。", "ko": "한 번에 최대 {{n}}석까지 선택할 수 있습니다."},
+  "Phòng chờ": {"en": "Waiting room", "zh": "等候室", "ja": "待合室", "ko": "대기실"},
+  "Chọn vé": {"en": "Choose tickets", "zh": "选择门票", "ja": "チケットを選ぶ", "ko": "티켓 선택"},
+  "Giữ màn hình này mở để không mất vị trí trong hàng.": {"en": "Keep this screen open so you don't lose your place in line.", "zh": "请保持此页面打开，以免失去排队位置。", "ja": "順番を失わないよう、この画面を開いたままにしてください。", "ko": "순서를 잃지 않도록 이 화면을 열어 두세요."},
+  "Vé của bạn đang được tạo, vui lòng chờ trong giây lát…": {"en": "Your tickets are being issued, just a moment…", "zh": "正在生成您的门票，请稍候…", "ja": "チケットを発行しています。少々お待ちください…", "ko": "티켓을 발급하고 있습니다. 잠시만 기다려 주세요…"},
+  "Hãy đăng nhập bằng tài khoản người mua vé để tiếp tục.": {"en": "Sign in with a ticket buyer account to continue.", "zh": "请使用购票者账户登录以继续。", "ja": "続けるには購入者アカウントでログインしてください。", "ko": "계속하려면 구매자 계정으로 로그인하세요."},
+  "Xem thêm": {"en": "Show more", "zh": "查看更多", "ja": "もっと見る", "ko": "더 보기"},
+  "Chọn khoảng ngày": {"en": "Choose a date range", "zh": "选择日期范围", "ja": "期間を選ぶ", "ko": "기간 선택"},
+  "Đăng nhập để mua vé và xem vé điện tử của bạn.": {"en": "Log in to buy tickets and see your e-tickets.", "zh": "登录后即可购票并查看您的电子票。", "ja": "ログインしてチケットの購入や電子チケットの確認ができます。", "ko": "로그인하면 티켓을 구매하고 전자 티켓을 확인할 수 있습니다."},
+  "Đăng nhập ban tổ chức": {"en": "Organizer log in", "zh": "主办方登录", "ja": "主催者ログイン", "ko": "주최자 로그인"},
+  "Tìm kiếm": {"en": "Search", "zh": "搜索", "ja": "検索", "ko": "검색"},
+  "Chọn ngày giờ": {"en": "Choose date and time", "zh": "选择日期和时间", "ja": "日時を選ぶ", "ko": "날짜 및 시간 선택"},
+  "Xác nhận": {"en": "Confirm", "zh": "确认", "ja": "確認", "ko": "확인"},
+  "Đã sao chép": {"en": "Copied", "zh": "已复制", "ja": "コピーしました", "ko": "복사했습니다"},
+  "Không mở được thư viện ảnh — hãy cấp quyền truy cập ảnh cho ứng dụng.": {"en": "Couldn't open your photos — allow the app to access them.", "zh": "无法打开相册，请允许应用访问照片。", "ja": "写真を開けません。アプリに写真へのアクセスを許可してください。", "ko": "사진을 열 수 없습니다. 앱에 사진 접근 권한을 허용해 주세요."},
+  "Thu nhỏ": {"en": "Zoom out", "zh": "缩小", "ja": "縮小", "ko": "축소"},
+  "Phóng to": {"en": "Zoom in", "zh": "放大", "ja": "拡大", "ko": "확대"}
+}

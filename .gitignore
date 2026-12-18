@@ -1,0 +1,10 @@
+.dart_tool/
+.flutter-plugins-dependencies
+/build/
+/coverage/
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.iml
+env/*.private.json

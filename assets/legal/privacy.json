@@ -1,0 +1,568 @@
+{
+ "title": "Chính sách bảo mật",
+ "updated": "14/12/2026",
+ "intro": "Chính sách này cho biết EventPass thu thập những dữ liệu cá nhân nào, dùng vào việc gì, lưu trong bao lâu, ai được tiếp cận và bạn có thể tự quản lý dữ liệu của mình ra sao.",
+ "clauses": [
+  {
+   "title": "1. Sự chấp thuận",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "Khi tạo tài khoản, cung cấp thông tin hoặc sử dụng EventPass, bạn đồng ý để dữ liệu cá nhân của mình được thu thập và sử dụng như mô tả trong chính sách này và"
+      },
+      {
+       "s": " "
+      },
+      {
+       "k": "Điều khoản người dùng",
+       "to": "/terms"
+      },
+      {
+       "s": "."
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "k": "Nếu không đồng ý, bạn hãy ngừng cung cấp dữ liệu cho chúng tôi và có thể xóa tài khoản hoặc thực hiện các quyền khác nêu ở mục 8."
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "k": "Chính sách áp dụng cho mọi người dùng: khách mua vé, ban tổ chức sự kiện, nhân viên soát vé và quản trị viên."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "2. Mục đích thu thập và sử dụng",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "Chúng tôi chỉ thu thập dữ liệu cần cho các mục đích sau:"
+      }
+     ]
+    },
+    {
+     "ul": [
+      [
+       {
+        "k": "Đơn hàng và vé:",
+        "b": true
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "giữ chỗ, ghi nhận thanh toán, phát hành vé điện tử, soát vé tại cổng và xử lý hủy vé."
+       }
+      ],
+      [
+       {
+        "k": "Tài khoản:",
+        "b": true
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "tạo và duy trì tài khoản, xác thực đăng nhập, quản lý thẻ thành viên nghệ sĩ và các ưu đãi đi kèm."
+       }
+      ],
+      [
+       {
+        "k": "Hỗ trợ khách hàng:",
+        "b": true
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "trả lời câu hỏi, yêu cầu và khiếu nại của bạn."
+       }
+      ],
+      [
+       {
+        "k": "Thông báo:",
+        "b": true
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "gửi thông báo trong ứng dụng và email về giao dịch, vé, thay đổi hoặc hủy sự kiện."
+       }
+      ],
+      [
+       {
+        "k": "Cá nhân hóa:",
+        "b": true
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "gợi ý sự kiện tương tự dựa trên sự kiện bạn đang xem và những sự kiện được người dùng lưu yêu thích. Chúng tôi không hiển thị quảng cáo của bên thứ ba."
+       }
+      ],
+      [
+       {
+        "k": "An ninh:",
+        "b": true
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "bảo vệ tài khoản, phát hiện và ngăn chặn gian lận, mạo danh, lạm dụng hệ thống."
+       }
+      ],
+      [
+       {
+        "k": "Theo yêu cầu pháp luật:",
+        "b": true
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "lưu trữ và cung cấp dữ liệu khi cơ quan nhà nước có thẩm quyền yêu cầu hợp pháp."
+       }
+      ]
+     ]
+    },
+    {
+     "p": [
+      {
+       "k": "Chúng tôi không bán dữ liệu cá nhân và không dùng dữ liệu của bạn ngoài các mục đích trên khi chưa có sự đồng ý của bạn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "3. Dữ liệu chúng tôi thu thập",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "a) Dữ liệu bạn cung cấp"
+      }
+     ],
+     "sub": true
+    },
+    {
+     "ul": [
+      [
+       {
+        "k": "Khi đăng ký: họ tên, email, mật khẩu, số điện thoại; với tài khoản người mua vé còn có số căn cước công dân (CCCD) và ngày sinh."
+       }
+      ],
+      [
+       {
+        "k": "Trong hồ sơ: ảnh đại diện, giới tính và các thông tin bạn cập nhật sau."
+       }
+      ],
+      [
+       {
+        "k": "Với ban tổ chức: tên, logo, mô tả tổ chức, số điện thoại liên hệ và thông tin sự kiện bạn đăng tải."
+       }
+      ],
+      [
+       {
+        "k": "Nội dung bạn gửi cho chúng tôi: tin nhắn hỗ trợ và tệp đính kèm."
+       }
+      ]
+     ]
+    },
+    {
+     "p": [
+      {
+       "k": "b) Dữ liệu phát sinh khi bạn sử dụng dịch vụ"
+      }
+     ],
+     "sub": true
+    },
+    {
+     "ul": [
+      [
+       {
+        "k": "Giao dịch, vé đã mua, vé đã hủy, sự kiện yêu thích, thẻ thành viên, vị trí trong phòng chờ và lịch sử soát vé."
+       }
+      ],
+      [
+       {
+        "k": "Thông tin thanh toán: với chuyển khoản, số tiền, nội dung chuyển khoản và mã giao dịch ngân hàng; với PayPal, mã giao dịch và trạng thái thanh toán. Chúng tôi không nhận và không lưu số thẻ, mật khẩu hay mã OTP của bạn."
+       }
+      ],
+      [
+       {
+        "k": "Dữ liệu kỹ thuật: phiên đăng nhập và nhật ký hoạt động hệ thống, phục vụ bảo mật, chống gian lận và khắc phục sự cố."
+       }
+      ],
+      [
+       {
+        "k": "Bộ nhớ trình duyệt: trang web lưu mã phiên đăng nhập, thông tin tài khoản cơ bản và ngôn ngữ bạn chọn trong bộ nhớ cục bộ của trình duyệt. Chúng tôi không dùng cookie quảng cáo hay công cụ theo dõi của bên thứ ba."
+       }
+      ]
+     ]
+    },
+    {
+     "p": [
+      {
+       "k": "c) Dữ liệu từ nguồn hợp pháp khác"
+      }
+     ],
+     "sub": true
+    },
+    {
+     "p": [
+      {
+       "k": "Nếu bạn đăng nhập bằng Google, chúng tôi nhận email, họ tên và ảnh đại diện mà Google cho phép chia sẻ. Chúng tôi không nhận mật khẩu Google của bạn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "4. Số căn cước công dân (CCCD)",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "CCCD là dữ liệu cá nhân nhạy cảm. Số CCCD của người mua được in vào mã QR của vé để nhân viên soát vé đối chiếu danh tính tại cổng và hạn chế việc mua đi bán lại vé trái phép."
+      }
+     ]
+    },
+    {
+     "ul": [
+      [
+       {
+        "k": "Hãy giữ kín mã QR vé: ai có mã QR đều có thể đọc được dữ liệu trong đó."
+       }
+      ],
+      [
+       {
+        "k": "Chúng tôi không dùng CCCD cho mục đích quảng cáo và không chia sẻ ngoài các trường hợp ở mục 6."
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "5. Thời gian lưu trữ",
+   "body": [
+    {
+     "ul": [
+      [
+       {
+        "k": "Dữ liệu được lưu trong thời gian tài khoản còn hoạt động, cho đến khi bạn xóa tài khoản."
+       }
+      ],
+      [
+       {
+        "k": "Khi bạn xóa tài khoản, dữ liệu được giữ thêm 30 ngày để bạn có thể khôi phục. Hết thời hạn này, họ tên, email, số điện thoại, CCCD, ngày sinh và ảnh đại diện bị xóa vĩnh viễn, và mã QR của các vé bạn đã mua được tạo lại không còn chứa CCCD."
+       }
+      ],
+      [
+       {
+        "k": "Lịch sử giao dịch và vé được giữ ở dạng ẩn danh, không còn gắn với thông tin nhận dạng của bạn, để phục vụ đối soát và báo cáo của ban tổ chức."
+       }
+      ],
+      [
+       {
+        "k": "Bản sao lưu cơ sở dữ liệu được tạo hằng ngày và được thay thế theo chu kỳ; bản sao lưu ngoài máy chủ (nếu có) được mã hóa và giữ tối đa 30 ngày."
+       }
+      ],
+      [
+       {
+        "k": "Chứng từ và dữ liệu cần cho việc giải quyết khiếu nại được lưu trong thời hạn pháp luật yêu cầu."
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "6. Những ai được tiếp cận dữ liệu",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "Chúng tôi không cung cấp dữ liệu cá nhân của bạn cho bên thứ ba, trừ các trường hợp cần thiết sau:"
+      }
+     ]
+    },
+    {
+     "ul": [
+      [
+       {
+        "k": "Ban tổ chức sự kiện bạn mua vé:",
+        "b": true
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "danh sách người mua gồm mã giao dịch, họ tên, email, số điện thoại, loại vé, số lượng và trạng thái vé, để tổ chức sự kiện và hỗ trợ người tham dự."
+       }
+      ],
+      [
+       {
+        "k": "Nhân viên soát vé:",
+        "b": true
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "khi quét mã QR tại cổng thấy thông tin của chủ vé (họ tên, ảnh đại diện, email, số điện thoại, ngày sinh, số CCCD) và lịch sử check-in."
+       }
+      ],
+      [
+       {
+        "k": "Nhà cung cấp dịch vụ:",
+        "b": true
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "đơn vị đối soát chuyển khoản ngân hàng, PayPal, dịch vụ lưu trữ tệp và đăng nhập Google, dịch vụ gửi email và hạ tầng máy chủ. Họ chỉ được xử lý dữ liệu theo yêu cầu của chúng tôi, trong phạm vi cần thiết và phải tuân thủ quy định về bảo vệ dữ liệu cá nhân."
+       }
+      ],
+      [
+       {
+        "k": "Cơ quan nhà nước có thẩm quyền:",
+        "b": true
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "khi pháp luật yêu cầu và việc cung cấp là cần thiết để tuân thủ thủ tục pháp lý, ví dụ theo yêu cầu của cơ quan điều tra, viện kiểm sát hoặc tòa án."
+       }
+      ],
+      [
+       {
+        "k": "Chuyển giao hoạt động:",
+        "b": true
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "nếu EventPass sáp nhập, hợp nhất hoặc chuyển giao toàn bộ hay một phần hoạt động, bên tiếp nhận được tiếp cận dữ liệu và phải tiếp tục tuân thủ chính sách này."
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "7. Đơn vị thu thập và quản lý dữ liệu",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "Ban quản trị EventPass thu thập và quản lý dữ liệu cá nhân của bạn. Liên hệ:"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "s": "Email:"
+      },
+      {
+       "s": " "
+      },
+      {
+       "s": "support@eventpass.vn",
+       "to": "mailto:support@eventpass.vn"
+      },
+      {
+       "s": " "
+      },
+      {
+       "s": "· Hotline: "
+      },
+      {
+       "s": "1900 0000"
+      },
+      {
+       "s": " ·"
+      },
+      {
+       "s": " "
+      },
+      {
+       "k": "Trang Liên hệ",
+       "to": "/contact"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "8. Cách bạn xem, chỉnh sửa và xóa dữ liệu",
+   "body": [
+    {
+     "ul": [
+      [
+       {
+        "k": "Xem và chỉnh sửa họ tên, số điện thoại, CCCD, ngày sinh, giới tính và ảnh đại diện tại trang"
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "Hồ sơ",
+        "to": "/profile"
+       },
+       {
+        "k": "; đổi email bằng liên kết xác nhận gửi tới email hiện tại."
+       }
+      ],
+      [
+       {
+        "k": "Quên mật khẩu: dùng"
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "Quên mật khẩu",
+        "to": "/forgot-password"
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "để nhận liên kết đặt lại qua email."
+       }
+      ],
+      [
+       {
+        "k": "Xóa tài khoản: tự thực hiện tại trang Hồ sơ. Bạn được đăng xuất khỏi mọi thiết bị ngay, và trong 30 ngày có thể khôi phục tài khoản qua liên kết gửi tới email. Hết 30 ngày, dữ liệu bị xóa như mô tả ở mục 5."
+       }
+      ],
+      [
+       {
+        "k": "Với những yêu cầu không tự làm được (ví dụ tài khoản bị khóa), hãy liên hệ chúng tôi theo mục 7."
+       }
+      ],
+      [
+       {
+        "k": "Nếu cho rằng dữ liệu của mình bị lộ cho bên thứ ba, bạn có thể gửi khiếu nại. Chúng tôi sẽ xác minh, trả lời nguyên nhân và hướng dẫn bạn bảo vệ lại tài khoản."
+       }
+      ]
+     ]
+    },
+    {
+     "p": [
+      {
+       "k": "Theo pháp luật Việt Nam về bảo vệ dữ liệu cá nhân (bao gồm Nghị định 13/2023/NĐ-CP và Luật Bảo vệ dữ liệu cá nhân), bạn còn có quyền được biết về việc xử lý dữ liệu, rút lại sự đồng ý, hạn chế hoặc phản đối việc xử lý, và khiếu nại với cơ quan có thẩm quyền. Rút đồng ý hoặc xóa dữ liệu có thể khiến chúng tôi không tiếp tục cung cấp được một số dịch vụ, ví dụ vé đã mua cần dữ liệu để soát vé."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "9. Cam kết bảo mật",
+   "body": [
+    {
+     "ul": [
+      [
+       {
+        "k": "Mật khẩu được băm một chiều; không ai, kể cả quản trị viên, đọc được mật khẩu gốc."
+       }
+      ],
+      [
+       {
+        "k": "Số điện thoại, số CCCD và ngày sinh được mã hóa (AES-256) khi lưu trong cơ sở dữ liệu."
+       }
+      ],
+      [
+       {
+        "k": "Dữ liệu được truyền qua kết nối mã hóa; quyền truy cập được phân theo vai trò (khách, ban tổ chức, quản trị, soát vé)."
+       }
+      ],
+      [
+       {
+        "k": "Mỗi tài khoản chỉ có một phiên đăng nhập hoạt động; đăng xuất, đăng nhập nơi khác hoặc khóa tài khoản sẽ thu hồi phiên ngay."
+       }
+      ],
+      [
+       {
+        "k": "Chúng tôi chỉ thu thập và sử dụng dữ liệu khi có sự đồng ý của bạn, trừ trường hợp pháp luật quy định khác."
+       }
+      ],
+      [
+       {
+        "k": "Nếu máy chủ bị tấn công dẫn đến mất mát dữ liệu cá nhân, chúng tôi sẽ báo cho cơ quan chức năng để điều tra, xử lý và thông báo cho bạn theo quy định pháp luật."
+       }
+      ]
+     ]
+    },
+    {
+     "p": [
+      {
+       "k": "Bạn chịu trách nhiệm về tính chính xác của thông tin mình cung cấp. Thông tin sai, đặc biệt là họ tên và CCCD, có thể khiến bạn không được vào cổng sự kiện."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "10. Thông báo và email",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "Email về tài khoản, giao dịch, vé, thay đổi hoặc hủy sự kiện là thông báo dịch vụ và được gửi tới email tài khoản của bạn. Hiện chúng tôi không gửi email quảng cáo; nếu sau này có, bạn sẽ có lựa chọn từ chối nhận."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "11. Người dùng chưa thành niên",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "Người dưới 18 tuổi chỉ nên sử dụng dịch vụ dưới sự giám sát của cha mẹ hoặc người giám hộ hợp pháp. Nếu biết dữ liệu của trẻ em được thu thập mà không có sự đồng ý phù hợp, hãy báo cho chúng tôi để xử lý."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "12. Thay đổi và hiệu lực",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "Chúng tôi có thể sửa đổi, bổ sung chính sách này. Phiên bản mới có hiệu lực khi đăng trên trang này kèm ngày cập nhật; với thay đổi quan trọng, chúng tôi sẽ thông báo trong ứng dụng hoặc qua email."
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "k": "Chính sách này có hiệu lực từ ngày 14/12/2026."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

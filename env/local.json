@@ -1,0 +1,6 @@
+{
+  "API_BASE_URL": "http://10.0.2.2:4000",
+  "NOTIFICATION_WS_URL": "http://10.0.2.2:3006",
+  "EVENT_WS_URL": "http://10.0.2.2:3002",
+  "CUSTOMER_URL": "http://localhost:3000"
+}

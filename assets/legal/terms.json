@@ -1,0 +1,605 @@
+{
+ "title": "Điều khoản người dùng",
+ "updated": "14/12/2026",
+ "intro": "Các điều khoản dưới đây là thỏa thuận giữa bạn và EventPass khi bạn sử dụng nền tảng. Vui lòng đọc kỹ trước khi tạo tài khoản hoặc mua vé.",
+ "clauses": [
+  {
+   "title": "1. Quy định chung",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "EventPass là nền tảng trung gian bán vé sự kiện trực tuyến, nơi ban tổ chức đăng tải sự kiện và người dùng mua vé điện tử. Nội dung, chất lượng, thời gian, địa điểm và việc tổ chức sự kiện thuộc trách nhiệm của ban tổ chức; EventPass vận hành nền tảng: nhận giao dịch, ghi nhận thanh toán, phát hành vé và hỗ trợ người dùng."
+      }
+     ]
+    },
+    {
+     "ul": [
+      [
+       {
+        "k": "“EventPass”, “chúng tôi”, “nền tảng”:",
+        "b": true
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "website và các dịch vụ bán vé sự kiện trực tuyến."
+       }
+      ],
+      [
+       {
+        "k": "“Người dùng”, “bạn”:",
+        "b": true
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "người truy cập hoặc có tài khoản trên nền tảng."
+       }
+      ],
+      [
+       {
+        "k": "“Ban tổ chức”:",
+        "b": true
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "cá nhân, tổ chức đăng tải và chịu trách nhiệm tổ chức sự kiện."
+       }
+      ],
+      [
+       {
+        "k": "“Vé”:",
+        "b": true
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "vé điện tử có mã QR, cho phép vào một sự kiện cụ thể theo loại vé đã mua."
+       }
+      ]
+     ]
+    },
+    {
+     "p": [
+      {
+       "k": "Khi sử dụng EventPass, bạn cam kết sử dụng dịch vụ trung thực, tuân thủ pháp luật và chịu trách nhiệm về tính chính xác của thông tin mình cung cấp. Nếu không đồng ý với các điều khoản này, vui lòng không sử dụng dịch vụ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "2. Sửa đổi điều khoản",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "Chúng tôi có thể sửa đổi, bổ sung điều khoản khi cần. Phiên bản mới có hiệu lực khi được đăng trên trang này kèm ngày cập nhật. Việc bạn tiếp tục truy cập hoặc sử dụng nền tảng sau đó nghĩa là bạn đồng ý với phiên bản mới."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "3. Tài khoản",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "3.1 Đăng ký tài khoản"
+      }
+     ],
+     "sub": true
+    },
+    {
+     "ul": [
+      [
+       {
+        "k": "Bạn cần đủ 18 tuổi, hoặc sử dụng dưới sự giám sát của cha mẹ hay người giám hộ hợp pháp, và có đủ năng lực hành vi dân sự để mua vé."
+       }
+      ],
+      [
+       {
+        "k": "Thông tin đăng ký (họ tên, email, số điện thoại, CCCD, ngày sinh) phải chính xác, là của chính bạn và được cập nhật khi thay đổi. Tài khoản chỉ được kích hoạt sau khi bạn xác nhận email."
+       }
+      ],
+      [
+       {
+        "k": "Bạn tự bảo mật mật khẩu và chịu trách nhiệm về mọi hoạt động từ tài khoản của mình. Hãy báo ngay cho chúng tôi nếu nghi ngờ bị truy cập trái phép. Chúng tôi không chịu trách nhiệm về thiệt hại phát sinh do bạn không tuân thủ quy định này."
+       }
+      ],
+      [
+       {
+        "k": "Mỗi tài khoản chỉ có một phiên đăng nhập hoạt động; đăng nhập ở thiết bị khác sẽ đăng xuất phiên cũ. Mỗi người chỉ nên dùng một tài khoản."
+       }
+      ],
+      [
+       {
+        "k": "Không được dùng nền tảng cho mục đích thương mại hoặc nhân danh bên thứ ba khi chưa được EventPass đồng ý bằng văn bản."
+       }
+      ]
+     ]
+    },
+    {
+     "p": [
+      {
+       "k": "3.2 Khóa tài khoản khi vi phạm"
+      }
+     ],
+     "sub": true
+    },
+    {
+     "p": [
+      {
+       "k": "Tài khoản có thể bị khóa toàn bộ hoặc giới hạn một phần tính năng khi:"
+      }
+     ]
+    },
+    {
+     "ul": [
+      [
+       {
+        "k": "Có quyết định hoặc yêu cầu bằng văn bản của cơ quan có thẩm quyền."
+       }
+      ],
+      [
+       {
+        "k": "Có hành vi gian dối, lừa đảo, gian lận thanh toán hoặc dùng thông tin của người khác."
+       }
+      ],
+      [
+       {
+        "k": "Tạo nhiều tài khoản để vượt giới hạn số vé mỗi tài khoản, chiếm chỗ trong phòng chờ hoặc hưởng ưu đãi thành viên nhiều lần."
+       }
+      ],
+      [
+       {
+        "k": "Ngân hàng, đối tác thanh toán hoặc ban tổ chức báo cho chúng tôi về giao dịch gian lận hay tranh chấp liên quan đến tài khoản."
+       }
+      ],
+      [
+       {
+        "k": "Có hành vi bị cấm ở mục 6, hoặc các trường hợp khác theo quy định pháp luật."
+       }
+      ]
+     ]
+    },
+    {
+     "p": [
+      {
+       "k": "Tùy mức độ, chúng tôi có thể cảnh báo, giới hạn tính năng, hủy giao dịch hoặc vé liên quan, hoặc khóa tài khoản mà không cần báo trước. Bạn có thể liên hệ để được xem xét lại; tài khoản được mở khóa khi tranh chấp đã được giải quyết, cơ quan có thẩm quyền xác nhận giao dịch hợp pháp, hoặc khi chúng tôi kiểm tra giấy tờ, thông tin bạn cung cấp và quyết định mở khóa."
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "k": "3.3 Xóa tài khoản"
+      }
+     ],
+     "sub": true
+    },
+    {
+     "p": [
+      {
+       "k": "Bạn có thể ngừng sử dụng dịch vụ bất cứ lúc nào và tự xóa tài khoản tại trang Hồ sơ. Sau khi yêu cầu, bạn được đăng xuất khỏi mọi thiết bị; trong 30 ngày bạn có thể khôi phục tài khoản qua liên kết gửi tới email. Hết 30 ngày, dữ liệu cá nhân bị xóa vĩnh viễn như mô tả trong"
+      },
+      {
+       "s": " "
+      },
+      {
+       "k": "Chính sách bảo mật",
+       "to": "/privacy"
+      },
+      {
+       "s": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "4. Đặt vé và thanh toán",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "4.1 Đặt vé và giữ chỗ"
+      }
+     ],
+     "sub": true
+    },
+    {
+     "ul": [
+      [
+       {
+        "k": "Vé hoặc ghế bạn chọn được giữ trong 10 phút kể từ lúc tạo giao dịch. Hết thời gian mà chưa thanh toán, giao dịch tự hủy và vé được nhả lại cho người khác."
+       }
+      ],
+      [
+       {
+        "k": "Ban tổ chức có thể giới hạn số vé tối đa trên mỗi tài khoản, thời gian mở bán và ngừng bán, hoặc điều kiện tham gia (độ tuổi tối thiểu, chương trình thành viên…). Các điều kiện này hiển thị ở trang sự kiện và được kiểm tra khi đặt vé."
+       }
+      ]
+     ]
+    },
+    {
+     "p": [
+      {
+       "k": "4.2 Phòng chờ"
+      }
+     ],
+     "sub": true
+    },
+    {
+     "ul": [
+      [
+       {
+        "k": "Sự kiện có nhu cầu cao có thể dùng phòng chờ. Phòng chờ mở trước giờ mở bán 2 giờ; mỗi tài khoản giữ một vị trí, xếp theo thứ tự vào phòng."
+       }
+      ],
+      [
+       {
+        "k": "Khi mở bán, người đến lượt có 10 phút để chọn vé. Rời phòng chờ hoặc mất kết nối quá lâu sẽ mất vị trí; khi vé đã bán hết, phòng chờ đóng lại."
+       }
+      ]
+     ]
+    },
+    {
+     "p": [
+      {
+       "k": "4.3 Giá và thanh toán"
+      }
+     ],
+     "sub": true
+    },
+    {
+     "ul": [
+      [
+       {
+        "k": "Giá hiển thị bằng đồng Việt Nam (VNĐ) tại thời điểm đặt vé và do ban tổ chức quy định."
+       }
+      ],
+      [
+       {
+        "k": "Chuyển khoản ngân hàng: quét mã VietQR hoặc chuyển đúng số tiền và nội dung do hệ thống cung cấp để được ghi nhận tự động."
+       }
+      ],
+      [
+       {
+        "k": "PayPal: thanh toán bằng thẻ quốc tế hoặc ví PayPal, tính bằng USD theo tỷ giá cố định hiển thị khi thanh toán. EventPass không nhận và không lưu thông tin thẻ của bạn."
+       }
+      ],
+      [
+       {
+        "k": "Giao dịch chỉ được coi là thanh toán thành công khi hệ thống ghi nhận được khoản tiền; vé được phát hành ngay sau đó."
+       }
+      ],
+      [
+       {
+        "k": "Khoản chuyển đến sau khi giao dịch đã hết hạn, hoặc sai số tiền, sai nội dung, được xử lý thủ công: hãy liên hệ chúng tôi kèm ảnh chụp giao dịch."
+       }
+      ]
+     ]
+    },
+    {
+     "p": [
+      {
+       "k": "4.4 Từ chối hoặc hủy đơn hàng"
+      }
+     ],
+     "sub": true
+    },
+    {
+     "ul": [
+      [
+       {
+        "k": "Chúng tôi có thể từ chối hoặc hủy đơn hàng khi có lỗi kỹ thuật, lỗi hệ thống hoặc giá hiển thị sai. Nếu đơn đã được thanh toán, chúng tôi sẽ liên hệ để hướng dẫn và hoàn lại khoản đã thanh toán cho đơn bị hủy vì lý do này."
+       }
+      ],
+      [
+       {
+        "k": "Để bảo đảm công bằng cho người mua vé để sử dụng, chúng tôi có thể từ chối đơn hàng có dấu hiệu mua số lượng lớn để bán lại hoặc không nhằm mục đích sử dụng cá nhân."
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "5. Vé điện tử",
+   "body": [
+    {
+     "ul": [
+      [
+       {
+        "k": "Sau khi thanh toán thành công, vé xuất hiện trong mục"
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "Vé của tôi",
+        "to": "/my-tickets"
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "và được gửi tới email của bạn, mỗi vé có một mã QR riêng. Sau khi quét tại cổng, vé không dùng lại được."
+       }
+      ],
+      [
+       {
+        "k": "Bạn tự bảo quản mã QR. Chúng tôi không chịu trách nhiệm nếu vé bị sử dụng do bạn để lộ mã."
+       }
+      ],
+      [
+       {
+        "k": "Ban tổ chức và nhân viên soát vé có thể yêu cầu bạn xuất trình vé, thông tin đơn hàng hoặc giấy tờ tùy thân khớp với thông tin trên vé, và có quyền từ chối cho vào nếu vé không hợp lệ, đã được sử dụng hoặc bạn không đáp ứng điều kiện tham gia."
+       }
+      ],
+      [
+       {
+        "k": "Vé gắn với tài khoản đã mua; EventPass không hỗ trợ bán lại hay chuyển nhượng vé giữa người dùng. Chúng tôi có thể hủy vé mà không bồi thường nếu vé bị bán lại, làm giả hoặc sao chép, và có thể hạn chế quyền mua vé của tài khoản vi phạm."
+       }
+      ],
+      [
+       {
+        "k": "Chúng tôi chỉ bảo đảm tính hợp lệ của vé mua trực tiếp trên EventPass và không chịu trách nhiệm với vé mua từ nguồn khác, như cá nhân môi giới hay đại lý không được ủy quyền."
+       }
+      ],
+      [
+       {
+        "k": "Không được dùng vé mua trên EventPass cho mục đích quảng cáo, khuyến mãi, bốc thăm trúng thưởng hay giải thưởng cuộc thi khi chưa được EventPass đồng ý bằng văn bản."
+       }
+      ],
+      [
+       {
+        "k": "Bạn có thể tự hủy vé chưa sử dụng tại mục Vé của tôi. Vé đã mua và vé bị hủy không được hoàn tiền; chi tiết xem"
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "Chính sách hủy vé",
+        "to": "/cancel-policy"
+       },
+       {
+        "s": "."
+       }
+      ],
+      [
+       {
+        "k": "Nếu sự kiện bị hủy, vé bị vô hiệu và ban tổ chức cùng EventPass sẽ thông báo cho bạn. Nếu dời lịch, vé vẫn có hiệu lực cho ngày mới."
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "6. Hành vi bị cấm",
+   "body": [
+    {
+     "ul": [
+      [
+       {
+        "k": "Gian lận thanh toán, sử dụng thông tin của người khác khi chưa được phép."
+       }
+      ],
+      [
+       {
+        "k": "Dùng công cụ tự động (bot, script) để mua vé, giữ chỗ trong phòng chờ hoặc làm quá tải hệ thống; đầu cơ, bán vé với giá cao hơn quy định."
+       }
+      ],
+      [
+       {
+        "k": "Làm giả, sao chép vé hoặc mã QR; cố ý vượt qua kiểm tra tại cổng."
+       }
+      ],
+      [
+       {
+        "k": "Tấn công, dò quét lỗ hổng, truy cập trái phép vào hệ thống hoặc dữ liệu của người dùng khác."
+       }
+      ],
+      [
+       {
+        "k": "Đăng tải nội dung vi phạm pháp luật, xúc phạm, sai sự thật hoặc xâm phạm quyền của người khác."
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "7. Ban tổ chức sự kiện",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "Ban tổ chức cam kết thông tin sự kiện (nội dung, thời gian, địa điểm, giá) là trung thực, có đầy đủ giấy phép cần thiết, và là chủ sở hữu hoặc có quyền hợp pháp đối với hình ảnh, video, âm thanh, nội dung sự kiện cung cấp cho EventPass. Sự kiện cần được quản trị viên duyệt trước khi hiển thị công khai; EventPass có quyền gỡ hoặc từ chối sự kiện vi phạm điều khoản hoặc pháp luật."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "8. Sở hữu trí tuệ",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "Giao diện, thương hiệu, mã nguồn và nội dung do EventPass tạo ra thuộc quyền của chúng tôi. Hình ảnh, tên và nội dung sự kiện thuộc quyền của ban tổ chức hoặc bên cấp phép. Bạn không được sao chép, phân phối, dịch ngược hoặc khai thác thương mại khi chưa được phép. Với nội dung bạn đăng tải, bạn cho phép chúng tôi hiển thị nó trên nền tảng để vận hành dịch vụ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "9. Bảo vệ dữ liệu cá nhân",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "Việc thu thập, sử dụng và bảo vệ dữ liệu cá nhân của bạn, kể cả thông tin thanh toán, được mô tả tại"
+      },
+      {
+       "s": " "
+      },
+      {
+       "k": "Chính sách bảo mật",
+       "to": "/privacy"
+      },
+      {
+       "k": ", là một phần không tách rời của điều khoản này."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "10. Điều khoản chung",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "10.1 Luật áp dụng và giải quyết tranh chấp"
+      }
+     ],
+     "sub": true
+    },
+    {
+     "p": [
+      {
+       "k": "Điều khoản này được điều chỉnh bởi pháp luật Việt Nam. Tranh chấp phát sinh được ưu tiên giải quyết bằng thương lượng, hòa giải. Nếu không đạt được thỏa thuận trong vòng 30 ngày kể từ ngày phát sinh tranh chấp, mỗi bên có quyền đưa tranh chấp ra Trung tâm Trọng tài Quốc tế Việt Nam (VIAC) giải quyết theo quy tắc tố tụng của trung tâm này, tại Thành phố Hồ Chí Minh, bằng tiếng Việt."
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "k": "10.2 Hiệu lực từng phần"
+      }
+     ],
+     "sub": true
+    },
+    {
+     "p": [
+      {
+       "k": "Nếu một điều khoản bị vô hiệu hoặc không thể thi hành, toàn bộ hay một phần, các điều khoản còn lại vẫn giữ nguyên hiệu lực."
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "k": "10.3 Giới hạn trách nhiệm"
+      }
+     ],
+     "sub": true
+    },
+    {
+     "ul": [
+      [
+       {
+        "k": "Chúng tôi nỗ lực duy trì nền tảng ổn định nhưng không bảo đảm hoạt động liên tục; có thể có bảo trì, lỗi, gián đoạn hoặc chậm trễ do vi-rút, đường truyền hay sự cố ngoài tầm kiểm soát hợp lý của chúng tôi (ngân hàng, đối tác thanh toán, bên thứ ba)."
+       }
+      ],
+      [
+       {
+        "k": "Chúng tôi không chịu trách nhiệm về chất lượng, nội dung hay việc tổ chức sự kiện của ban tổ chức, ngoài các nghĩa vụ theo quy định pháp luật."
+       }
+      ],
+      [
+       {
+        "k": "Trong phạm vi pháp luật cho phép, trách nhiệm của chúng tôi đối với một giao dịch không vượt quá số tiền bạn đã thanh toán cho giao dịch đó."
+       }
+      ]
+     ]
+    },
+    {
+     "p": [
+      {
+       "k": "10.4 Bồi thường"
+      }
+     ],
+     "sub": true
+    },
+    {
+     "p": [
+      {
+       "k": "Bạn đồng ý bồi thường cho EventPass và nhân sự của chúng tôi những khiếu nại, thiệt hại, tổn thất và chi phí hợp lý (kể cả phí luật sư) phát sinh do bạn vi phạm các điều khoản này."
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "k": "10.5 Chuyển giao quyền và nghĩa vụ"
+      }
+     ],
+     "sub": true
+    },
+    {
+     "p": [
+      {
+       "k": "Bạn không được chuyển giao quyền và nghĩa vụ theo điều khoản này cho người khác khi chưa được EventPass đồng ý bằng văn bản. EventPass có thể chuyển giao quyền và nghĩa vụ của mình cho bên thứ ba, với điều kiện quyền lợi của bạn theo điều khoản này không bị ảnh hưởng."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "11. Liên hệ",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "Mọi thắc mắc về điều khoản này, vui lòng liên hệ:"
+      }
+     ]
+    },
+    {
+     "p": [
+      {
+       "s": "Email:"
+      },
+      {
+       "s": " "
+      },
+      {
+       "s": "support@eventpass.vn",
+       "to": "mailto:support@eventpass.vn"
+      },
+      {
+       "s": " "
+      },
+      {
+       "s": "· Hotline: "
+      },
+      {
+       "s": "1900 0000"
+      },
+      {
+       "s": " ·"
+      },
+      {
+       "s": " "
+      },
+      {
+       "k": "Trang Liên hệ",
+       "to": "/contact"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

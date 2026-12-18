@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; font-family: -apple-system, Roboto, "Segoe UI", sans-serif; color: #2A2E45; }
+  body { display: flex; flex-direction: column; }
+  #bar { display: flex; gap: 4px; overflow-x: auto; padding: 6px 8px; background: #F5F6FA; border-bottom: 1px solid #E9EBF3; flex: none; align-items: center; }
+  #bar::-webkit-scrollbar { display: none; }
+  #bar button, #bar select { flex: none; height: 38px; min-width: 38px; border: 0; border-radius: 8px; background: transparent; font-size: 16px; color: #2A2E45; padding: 0 9px; }
+  #bar select { border: 1px solid #CDD1E1; background: #fff; font-size: 14px; }
+  #bar button.on { background: #D1F5EC; color: #0A584F; }
+  #bar i.sep { flex: none; width: 1px; height: 22px; background: #CDD1E1; margin: 0 3px; }
+  #colors { display: none; flex-wrap: wrap; gap: 10px; padding: 10px 12px; background: #fff; border-bottom: 1px solid #E9EBF3; align-items: center; }
+  #colors.open { display: flex; }
+  #colors button { width: 32px; height: 32px; border-radius: 8px; border: 1px solid #E9EBF3; }
+  #colors button.text { width: auto; padding: 0 10px; background: #F5F6FA; font-size: 13px; }
+  #colors input { width: 40px; height: 32px; border: 0; padding: 0; background: none; }
+  #doc { flex: 1; overflow-y: auto; padding: 14px 16px 60px; outline: none; font-size: 15px; line-height: 1.6; -webkit-user-select: text; user-select: text; }
+  #doc:empty::before { content: "Nhập nội dung giới thiệu…"; color: #A6ACC4; }
+  #doc > * + * { margin-top: 12px; }
+  #doc > * { margin-bottom: 0; }
+  #doc > :first-child { margin-top: 0; }
+  #doc h1 { font-size: 24px; font-weight: 800; line-height: 1.3; }
+  #doc h2 { font-size: 20px; font-weight: 700; line-height: 1.3; }
+  #doc h3 { font-size: 18px; font-weight: 700; line-height: 1.3; }
+  #doc ul, #doc ol { padding-left: 24px; }
+  #doc img { max-width: 100%; border-radius: 12px; display: block; }
+  #doc a { color: #0B6B61; }
+  #doc blockquote { margin-left: 0; margin-right: 0; border-left: 4px solid #A6EBDB; padding-left: 12px; color: #565D7D; }
+  #doc hr { border: 0; border-top: 1px solid #CDD1E1; }
+</style>
+</head>
+<body>
+<div id="bar">
+  <select id="block" title="Kiểu đoạn">
+    <option value="p">Đoạn văn</option><option value="h1">Tiêu đề lớn</option><option value="h2">Tiêu đề</option><option value="h3">Tiêu đề nhỏ</option>
+  </select>
+  <select id="size" title="Cỡ chữ">
+    <option value="">Cỡ chữ</option><option>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>32</option>
+  </select>
+  <button data-act="color" title="Màu chữ"><b>A</b><span id="swatch" style="display:block;height:3px;background:#111827"></span></button>
+  <i class="sep"></i>
+  <button data-cmd="bold" title="Đậm"><b>B</b></button>
+  <button data-cmd="italic" title="Nghiêng"><i>I</i></button>
+  <button data-cmd="underline" title="Gạch chân"><u>U</u></button>
+  <button data-cmd="strikeThrough" title="Gạch ngang"><s>S</s></button>
+  <i class="sep"></i>
+  <button data-cmd="justifyLeft" title="Căn trái">⇤</button>
+  <button data-cmd="justifyCenter" title="Căn giữa">↔</button>
+  <button data-cmd="justifyRight" title="Căn phải">⇥</button>
+  <button data-cmd="justifyFull" title="Căn đều">☰</button>
+  <i class="sep"></i>
+  <button data-cmd="insertUnorderedList" title="Danh sách chấm">•≡</button>
+  <button data-cmd="insertOrderedList" title="Danh sách số">1≡</button>
+  <button data-act="quote" title="Trích dẫn">❝</button>
+  <button data-cmd="insertHorizontalRule" title="Đường kẻ ngang">―</button>
+  <i class="sep"></i>
+  <button data-act="link" title="Chèn liên kết">🔗</button>
+  <button data-act="image" id="image" title="Chèn ảnh">🖼</button>
+  <i class="sep"></i>
+  <button data-cmd="undo" title="Hoàn tác">↶</button>
+  <button data-cmd="redo" title="Làm lại">↷</button>
+</div>
+<div id="colors"></div>
+<div id="doc" contenteditable="true"></div>
+<script>
+  // The app's counterpart of the web's TipTap editor: same formatting, same HTML vocabulary, limited to
+  // what event-service keeps (common/rich-text-sanitizer.ts).
+  const doc = document.getElementById("doc");
+  const COLORS = ["#111827", "#6b7280", "#dc2626", "#ea580c", "#ca8a04", "#16a34a", "#0891b2", "#2563eb", "#7c3aed", "#db2777"];
+  const ALLOWED = new Set(["P","BR","H1","H2","H3","STRONG","B","EM","I","U","S","SPAN","A","UL","OL","LI","BLOCKQUOTE","HR","IMG"]);
+  const BLOCKS = /^(P|H1|H2|H3|UL|OL|BLOCKQUOTE|HR|IMG)$/;
+  let range = null;
+  const send = (type, data) => window.Editor && Editor.postMessage(JSON.stringify({ type, data }));
+
+  document.execCommand("defaultParagraphSeparator", false, "p");
+  document.addEventListener("selectionchange", () => {
+    const s = getSelection();
+    if (s.rangeCount && doc.contains(s.anchorNode)) { range = s.getRangeAt(0).cloneRange(); refresh(); }
+  });
+  function restore() {
+    const s = getSelection();
+    if (s.rangeCount && doc.contains(s.anchorNode)) return doc.focus(); // still there: selectionchange may lag behind it
+    doc.focus();
+    if (range) { s.removeAllRanges(); s.addRange(range); }
+  }
+  /** Caret as a count of characters from the start of the document; with an argument, moves it there. */
+  function caret(to) {
+    const s = getSelection();
+    if (to === undefined) {
+      if (!s.isCollapsed) return null;
+      const r = document.createRange(); r.setStart(doc, 0); r.setEnd(s.focusNode, s.focusOffset);
+      return r.toString().length;
+    }
+    const w = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      if (to <= n.length && n.length) return s.collapse(n, to);
+      to -= n.length;
+    }
+  }
+  function run(cmd, value) {
+    restore();
+    // CSS off: bold & co. become <b>/<i>/<u>, which the server keeps (it drops font-weight styles).
+    document.execCommand("styleWithCSS", false, /^(foreColor|justify)/.test(cmd));
+    // Making a list rebuilds the line and moves the caret to its start: put it back by text position.
+    const at = /List$/.test(cmd) ? caret() : null;
+    document.execCommand(cmd, false, value);
+    if (at !== null) caret(at);
+    refresh();
+  }
+  doc.addEventListener("focus", () => { if (!doc.innerHTML) { doc.innerHTML = "<p><br></p>"; getSelection().collapse(doc.firstChild, 0); } });
+  function currentBlock() {
+    let n = getSelection().anchorNode;
+    while (n && n !== doc) { if (n.nodeType === 1 && /^(P|H1|H2|H3|BLOCKQUOTE)$/.test(n.tagName)) return n.tagName.toLowerCase(); n = n.parentNode; }
+    return "p";
+  }
+  function inside(tag) {
+    let n = getSelection().anchorNode;
+    while (n && n !== doc) { if (n.tagName === tag) return n; n = n.parentNode; }
+    return null;
+  }
+  function refresh() {
+    document.querySelectorAll("#bar [data-cmd]").forEach((b) => {
+      if (/insertHorizontalRule|undo|redo/.test(b.dataset.cmd)) return;
+      b.classList.toggle("on", document.queryCommandState(b.dataset.cmd));
+    });
+    document.querySelector("[data-act=quote]").classList.toggle("on", !!inside("BLOCKQUOTE"));
+    document.querySelector("[data-act=link]").classList.toggle("on", !!inside("A"));
+    const block = currentBlock();
+    document.getElementById("block").value = block === "blockquote" ? "p" : block;
+    document.getElementById("swatch").style.background = document.queryCommandValue("foreColor") || "#111827";
+  }
+  function setSize(px) {
+    restore();
+    document.execCommand("styleWithCSS", false, false);
+    document.execCommand("fontSize", false, "7"); // a marker, swapped for a real size
+    doc.querySelectorAll('font[size="7"]').forEach((f) => {
+      const span = document.createElement("span");
+      if (px) span.style.fontSize = px + "px";
+      while (f.firstChild) span.appendChild(f.firstChild);
+      span.querySelectorAll("span").forEach((s) => (s.style.fontSize = ""));
+      f.replaceWith(span);
+    });
+  }
+  document.getElementById("block").onchange = (e) => run("formatBlock", e.target.value);
+  document.getElementById("size").onchange = (e) => { setSize(e.target.value); e.target.value = ""; };
+  document.getElementById("bar").addEventListener("mousedown", (e) => { if (e.target.tagName !== "SELECT") e.preventDefault(); });
+  document.getElementById("bar").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.cmd) return run(b.dataset.cmd);
+    const act = b.dataset.act;
+    if (act === "color") document.getElementById("colors").classList.toggle("open");
+    if (act === "quote") inside("BLOCKQUOTE") ? run("outdent") : run("formatBlock", "blockquote");
+    if (act === "image") send("image");
+    if (act === "link") inside("A") ? (() => { const a = inside("A"); a.replaceWith(...a.childNodes); })() : send("link");
+  });
+  const palette = document.getElementById("colors");
+  const pick = (c) => { run("foreColor", c || "#2A2E45"); palette.classList.remove("open"); };
+  COLORS.forEach((c) => { const b = document.createElement("button"); b.style.background = c; b.title = c; b.onclick = () => pick(c); palette.append(b); });
+  const custom = document.createElement("input"); custom.type = "color"; custom.title = "Khác"; custom.onchange = () => pick(custom.value);
+  const reset = document.createElement("button"); reset.className = "text"; reset.textContent = "Mặc định"; reset.onclick = () => pick("");
+  palette.append(custom, reset);
+  palette.addEventListener("mousedown", (e) => { if (e.target !== custom) e.preventDefault(); });
+  // Pasted text comes in plain: formatting from other apps would be dropped by the server anyway.
+  doc.addEventListener("paste", (e) => {
+    e.preventDefault();
+    document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text/plain"));
+  });
+
+  // ---- called by the app ----
+  window.setHtml = (html) => { doc.innerHTML = html; };
+  window.setImages = (on) => { document.getElementById("image").disabled = !on; document.getElementById("image").style.opacity = on ? 1 : 0.3; };
+  window.insertImage = (src, alt) => {
+    restore();
+    const img = document.createElement("img"); img.src = src; img.alt = alt || "";
+    document.execCommand("insertHTML", false, img.outerHTML + "<p><br></p>"); // through execCommand, so it can be undone
+  };
+  window.insertLink = (url) => {
+    restore();
+    if (getSelection().isCollapsed) {
+      const a = document.createElement("a"); a.href = url; a.textContent = url;
+      getSelection().getRangeAt(0).insertNode(a);
+    } else run("createLink", url);
+  };
+  const hex = (v) => { const m = /^rgb\((\d+), ?(\d+), ?(\d+)\)$/.exec(v); return m ? "#" + m.slice(1).map((n) => (+n).toString(16).padStart(2, "0")).join("") : v; };
+  /** The document as the server will keep it: allowed tags, and only color / font-size / text-align styles. */
+  window.getHtml = () => {
+    const root = doc.cloneNode(true);
+    const clean = (parent) => {
+      for (let el of [...parent.children]) {
+        let tag = el.tagName;
+        const swap = { DIV: "p", STRIKE: "s", DEL: "s", FONT: "span" }[tag];
+        if (swap) {
+          const n = document.createElement(swap);
+          n.style.cssText = el.style.cssText;
+          if (el.color) n.style.color = el.color;
+          while (el.firstChild) n.appendChild(el.firstChild);
+          el.replaceWith(n); el = n; tag = n.tagName;
+        }
+        clean(el);
+        if (!ALLOWED.has(tag)) { el.replaceWith(...el.childNodes); continue; }
+        const style = [];
+        if (el.style.color) style.push("color: " + hex(el.style.color));
+        if (/^\d{1,2}(\.\d)?(px|em|rem)$/.test(el.style.fontSize)) style.push("font-size: " + el.style.fontSize);
+        const align = el.style.textAlign || el.getAttribute("align");
+        if (/^(left|right|center|justify)$/.test(align || "")) style.push("text-align: " + align);
+        const keep = { href: el.getAttribute("href"), src: el.getAttribute("src"), alt: el.getAttribute("alt") };
+        for (const a of [...el.attributes]) el.removeAttribute(a.name);
+        if (style.length) el.setAttribute("style", style.join("; "));
+        if (tag === "A") { el.setAttribute("href", keep.href || ""); el.setAttribute("target", "_blank"); el.setAttribute("rel", "noopener noreferrer nofollow"); }
+        if (tag === "IMG") { el.setAttribute("src", keep.src || ""); if (keep.alt) el.setAttribute("alt", keep.alt); }
+        if (tag === "SPAN" && !style.length) el.replaceWith(...el.childNodes);
+      }
+    };
+    clean(root);
+    // Lists and rules made inside a paragraph, and loose text: every top-level node becomes a block.
+    const out = document.createElement("div");
+    let loose = null;
+    const push = (n) => {
+      if (n.nodeType === 1 && n.tagName === "P" && [...n.children].some((c) => /^(UL|OL|BLOCKQUOTE|HR|P|H1|H2|H3)$/.test(c.tagName))) return [...n.childNodes].forEach(push);
+      if (n.nodeType === 1 && BLOCKS.test(n.tagName)) { loose = null; out.append(n); return; }
+      if (n.nodeType === 3 && !n.data.trim() && !loose) return;
+      if (!loose) { loose = document.createElement("p"); out.append(loose); }
+      loose.append(n);
+    };
+    [...root.childNodes].forEach(push);
+    return out.textContent.trim() || out.querySelector("img") ? out.innerHTML : "";
+  };
+  window.save = () => send("save", window.getHtml());
+  send("ready");
+</script>
+</body>
+</html>

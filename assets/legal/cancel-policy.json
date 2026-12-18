@@ -1,0 +1,167 @@
+{
+ "title": "Chính sách hủy vé",
+ "updated": "26/11/2026",
+ "intro": "Bạn có thể tự hủy vé chưa sử dụng và thẻ thành viên ngay trên EventPass. Trang này giải thích khi nào được hủy, điều gì xảy ra sau khi hủy và vì sao những gì đã hủy không được hoàn tiền.",
+ "clauses": [
+  {
+   "title": "1. Vé nào được hủy",
+   "body": [
+    {
+     "ul": [
+      [
+       {
+        "k": "Vé đang có hiệu lực, chưa check-in, của sự kiện chưa kết thúc."
+       }
+      ],
+      [
+       {
+        "k": "Chỉ chủ sở hữu vé mới hủy được vé của mình. Mỗi vé trong một đơn được hủy riêng lẻ; các vé còn lại trong đơn vẫn giữ nguyên hiệu lực."
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "2. Không hoàn tiền",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "Hủy vé <b>không được hoàn tiền</b>, kể cả một phần. Số tiền đã thanh toán cho đơn hàng được giữ nguyên.",
+       "markup": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "3. Sau khi hủy",
+   "body": [
+    {
+     "ul": [
+      [
+       {
+        "k": "Vé bị vô hiệu ngay lập tức: mã QR không còn dùng được để vào cửa, kể cả bản đã chụp màn hình hay in ra."
+       }
+      ],
+      [
+       {
+        "k": "Ghế hoặc suất vé được trả lại để người khác có thể mua."
+       }
+      ],
+      [
+       {
+        "k": "Vé đã hủy không còn tính vào giới hạn số vé mỗi tài khoản, nên bạn có thể mua vé khác nếu sự kiện còn bán."
+       }
+      ],
+      [
+       {
+        "k": "Việc hủy không thể hoàn tác. Vé đã hủy được chuyển sang tab Đã hủy trong mục Vé của tôi."
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "4. Sự kiện bị hủy hoặc dời lịch",
+   "body": [
+    {
+     "p": [
+      {
+       "k": "Nếu ban tổ chức hủy sự kiện, mọi vé của sự kiện bị vô hiệu và bạn sẽ được thông báo qua email và thông báo trong ứng dụng. Nếu sự kiện dời lịch, vé vẫn có hiệu lực cho ngày mới. Xem thêm mục 7 của"
+      },
+      {
+       "s": " "
+      },
+      {
+       "k": "Điều khoản người dùng",
+       "to": "/terms"
+      },
+      {
+       "s": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "5. Hủy thẻ thành viên",
+   "body": [
+    {
+     "ul": [
+      [
+       {
+        "k": "Bạn có thể hủy thẻ thành viên còn hạn (kể cả thẻ gia hạn chưa bắt đầu) tại mục"
+       },
+       {
+        "s": " "
+       },
+       {
+        "k": "Thẻ thành viên",
+        "to": "/memberships"
+       },
+       {
+        "s": "."
+       }
+      ],
+      [
+       {
+        "k": "Hủy thẻ không được hoàn tiền, kể cả phần thời hạn chưa dùng."
+       }
+      ],
+      [
+       {
+        "k": "Quyền lợi của thẻ (giảm giá vé, mua sớm) chấm dứt ngay sau khi hủy. Vé đã mua trước đó bằng quyền lợi thẻ vẫn giữ nguyên hiệu lực."
+       }
+      ],
+      [
+       {
+        "k": "Việc hủy không thể hoàn tác, nhưng bạn có thể đăng ký thẻ mới của nghệ sĩ đó bất cứ lúc nào khi gói còn mở đăng ký."
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "6. Cần hỗ trợ?",
+   "body": [
+    {
+     "p": [
+      {
+       "s": "Email:"
+      },
+      {
+       "s": " "
+      },
+      {
+       "s": "support@eventpass.vn",
+       "to": "mailto:support@eventpass.vn"
+      },
+      {
+       "s": " "
+      },
+      {
+       "s": "· Hotline: "
+      },
+      {
+       "s": "1900 0000"
+      },
+      {
+       "s": " ·"
+      },
+      {
+       "s": " "
+      },
+      {
+       "k": "Trang Liên hệ",
+       "to": "/contact"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
