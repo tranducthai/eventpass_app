@@ -1,7 +1,7 @@
 {
  "title": "Chính sách hủy vé",
- "updated": "26/11/2026",
- "intro": "Bạn có thể tự hủy vé chưa sử dụng và thẻ thành viên ngay trên EventPass. Trang này giải thích khi nào được hủy, điều gì xảy ra sau khi hủy và vì sao những gì đã hủy không được hoàn tiền.",
+ "updated": "18/12/2026",
+ "intro": "Bạn có thể yêu cầu hủy vé chưa sử dụng và được hoàn đủ tiền vé, hoặc tự hủy thẻ thành viên ngay trên EventPass. Trang này giải thích khi nào được hủy, cách hoàn tiền và điều gì xảy ra sau khi hủy.",
  "clauses": [
   {
    "title": "1. Vé nào được hủy",
@@ -10,12 +10,17 @@
      "ul": [
       [
        {
-        "k": "Vé đang có hiệu lực, chưa check-in, của sự kiện chưa kết thúc."
+        "k": "Vé đang có hiệu lực, chưa check-in, và còn ít nhất 3 ngày trước giờ bắt đầu suất diễn của vé. Với sự kiện nhiều suất, hạn hủy tính theo suất ghi trên vé."
        }
       ],
       [
        {
         "k": "Chỉ chủ sở hữu vé mới hủy được vé của mình. Mỗi vé trong một đơn được hủy riêng lẻ; các vé còn lại trong đơn vẫn giữ nguyên hiệu lực."
+       }
+      ],
+      [
+       {
+        "k": "Sau hạn hủy, nút Hủy vé chuyển thành Đã quá hạn hủy vé và vé không hủy được nữa."
        }
       ]
      ]
@@ -23,14 +28,36 @@
    ]
   },
   {
-   "title": "2. Không hoàn tiền",
+   "title": "2. Yêu cầu hủy vé và hoàn tiền",
    "body": [
     {
-     "p": [
-      {
-       "k": "Hủy vé <b>không được hoàn tiền</b>, kể cả một phần. Số tiền đã thanh toán cho đơn hàng được giữ nguyên.",
-       "markup": true
-      }
+     "ul": [
+      [
+       {
+        "k": "Vé đã thanh toán được <b>hoàn đủ số tiền bạn đã trả cho vé đó</b>, không trừ phí. Nếu đơn có mã giảm giá, số tiền hoàn là phần giá đã giảm của vé.",
+        "markup": true
+       }
+      ],
+      [
+       {
+        "k": "Bạn gửi yêu cầu hủy vé tại mục Vé của tôi, kèm lý do và tài khoản ngân hàng nhận tiền."
+       }
+      ],
+      [
+       {
+        "k": "Chúng tôi xem xét yêu cầu trong vài ngày. Khi duyệt, tiền được chuyển khoản vào tài khoản bạn đã cung cấp và bạn nhận email xác nhận. Khi từ chối, bạn nhận email kèm lý do."
+       }
+      ],
+      [
+       {
+        "k": "Trong lúc chờ duyệt, vé vẫn dùng bình thường. Bạn có thể rút yêu cầu để giữ vé bất cứ lúc nào trước khi được duyệt."
+       }
+      ],
+      [
+       {
+        "k": "Vé miễn phí được hủy ngay, không cần gửi yêu cầu."
+       }
+      ]
      ]
     }
    ]
@@ -42,7 +69,7 @@
      "ul": [
       [
        {
-        "k": "Vé bị vô hiệu ngay lập tức: mã QR không còn dùng được để vào cửa, kể cả bản đã chụp màn hình hay in ra."
+        "k": "Vé bị vô hiệu khi yêu cầu được duyệt (vé miễn phí: ngay khi hủy): mã QR không còn dùng được để vào cửa, kể cả bản đã chụp màn hình hay in ra."
        }
       ],
       [

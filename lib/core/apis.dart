@@ -175,7 +175,12 @@ class BookingApi {
   Future<Order> membershipCheckout(String planId) async =>
       Order(asJ(await api.post('/booking/memberships/checkout', {'planId': planId})));
   Future<Order> confirmFree(String orderId) async => Order(asJ(await api.post('/booking/orders/$orderId/confirm-free')));
+  /// Free tickets only; a paid one goes through [requestRefund].
   Future<void> cancelTicket(String ticketId) => api.post('/booking/orders/tickets/$ticketId/cancel');
+  Future<TicketRefundInfo> ticketRefund(String ticketId) async => TicketRefundInfo(asJ(await api.get('/booking/orders/tickets/$ticketId/refund')));
+  Future<RefundRequest> requestRefund(String ticketId, J body) async =>
+      RefundRequest(asJ(await api.post('/booking/orders/tickets/$ticketId/refund-requests', body)));
+  Future<void> withdrawRefund(String id) => api.post('/booking/refund-requests/$id/withdraw');
   Future<List<EventBuyerOrder>> eventBuyers(String eventId) async =>
       listOf(await api.get('/booking/orders/event-buyers', {'eventId': eventId}), EventBuyerOrder.new);
   Future<OrganizerStats> organizerStats(Map<String, Object?> params) async =>

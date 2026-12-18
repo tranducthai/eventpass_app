@@ -19,6 +19,43 @@ Future<bool> requireBuyer(BuildContext context) async {
   return auth.isCustomer;
 }
 
+/// A tab that needs an account, seen signed out: what it is for, and the way in. Signing in comes back here.
+class SignInPrompt extends StatelessWidget {
+  final String title, description;
+  final IconData icon;
+  const SignInPrompt({super.key, required this.title, required this.description, required this.icon});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: Text(title)),
+        body: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(28),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 380),
+              child: Column(children: [
+                Container(
+                  width: 92,
+                  height: 92,
+                  decoration: const BoxDecoration(color: C.brand50, shape: BoxShape.circle),
+                  child: Icon(icon, size: 42, color: C.brand500),
+                ),
+                20.h,
+                Muted(description, align: TextAlign.center, size: 15),
+                22.h,
+                Btn(tr('Đăng nhập'), expand: true, onTap: () => context.push('/login')),
+                14.h,
+                Wrap(alignment: WrapAlignment.center, spacing: 4, children: [
+                  Muted(tr('Chưa có tài khoản?')),
+                  LinkText(tr('Đăng ký ngay'), onTap: () => context.push('/register')),
+                ]),
+              ]),
+            ),
+          ),
+        ),
+      );
+}
+
 /// Logo, language and notifications: the store's header.
 class StoreAppBar extends StatelessWidget implements PreferredSizeWidget {
   const StoreAppBar({super.key});

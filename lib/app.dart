@@ -26,9 +26,10 @@ import 'widgets/ui.dart';
 
 final _root = GlobalKey<NavigatorState>();
 
-/// Pages that need a buyer account.
+/// Pages that need a buyer account. The "Vé của tôi" and "Yêu thích" tabs aren't here: signed out, they say what
+/// they are for and offer to sign in.
 bool _needsBuyer(String path) =>
-    const ['/my-tickets', '/favorites', '/profile', '/memberships'].contains(path) || path.startsWith('/checkout/') || path.startsWith('/orders');
+    const ['/profile', '/memberships'].contains(path) || path.startsWith('/checkout/') || path.startsWith('/orders');
 
 /// Same paths as the web, so links in emails and notifications open the matching screen.
 GoRouter buildRouter() => GoRouter(
@@ -38,6 +39,7 @@ GoRouter buildRouter() => GoRouter(
       redirect: (context, state) {
         final path = state.uri.path;
         if (path.startsWith('/organization') && !auth.isOrganizer) return '/login?role=organizer';
+        if (auth.isOrganizer && (path == '/my-tickets' || path == '/favorites')) return '/organization';
         if (_needsBuyer(path) && !auth.isCustomer) {
           return auth.isOrganizer ? '/organization' : '/login?from=${Uri.encodeComponent(state.uri.toString())}';
         }

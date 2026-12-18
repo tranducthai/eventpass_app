@@ -16,6 +16,14 @@ void main() {
 
     await tester.pumpWidget(const EventPassApp());
     await tester.pump();
+    // Signed out, these tabs explain themselves instead of jumping to the login screen.
+    await tester.tap(find.text('Vé của tôi').last);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Đăng nhập để mua vé, xem và quản lý vé của bạn.'), findsOneWidget);
+    await tester.tap(find.text('Yêu thích').last);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Đăng nhập để lưu và xem lại các sự kiện yêu thích của bạn.'), findsOneWidget);
+
     await tester.tap(find.text('Tài khoản').last);
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Đăng ký'), findsOneWidget);

@@ -568,9 +568,43 @@ class AppNotification {
   String? get path => switch (type) {
         'EVENT_APPROVED' || 'EVENT_REJECTED' => eventId == null ? null : '/organization/events/$eventId',
         'EVENT_REMINDER' || 'EVENT_CANCELED' || 'EVENT_POSTPONED' => eventId == null ? null : '/events/$eventId',
-        'ORDER_PAID' || 'TICKET_ISSUED' => orderId == null ? null : '/orders/$orderId',
+        'ORDER_PAID' || 'TICKET_ISSUED' || 'REFUND_APPROVED' || 'REFUND_REJECTED' => orderId == null ? null : '/orders/$orderId',
         _ => null,
       };
+}
+
+// ------------------------------------------------------------------ refunds
+
+class RefundRequest {
+  final String id, code, status, ticketLabel, bankName, accountLast4;
+  final num amount;
+  final String? rejectReason;
+  final DateTime? decidedAt;
+  RefundRequest(J j)
+      : id = j['id'] ?? '',
+        code = j['code'] ?? '',
+        status = j['status'] ?? '',
+        ticketLabel = j['ticketLabel'] ?? '',
+        bankName = j['bankName'] ?? '',
+        accountLast4 = j['accountLast4'] ?? '',
+        amount = toNum(j['amount']),
+        rejectReason = toStr(j['rejectReason']),
+        decidedAt = toDate(j['decidedAt']);
+}
+
+/// What the buyer sees for one ticket before (and after) asking for a refund.
+class TicketRefundInfo {
+  final num amount;
+  final DateTime performanceStart, deadline;
+  final bool deadlinePassed, canRequest;
+  final RefundRequest? request;
+  TicketRefundInfo(J j)
+      : amount = toNum(j['amount']),
+        performanceStart = toDate(j['performanceStartsAt']) ?? DateTime(2000),
+        deadline = toDate(j['deadline']) ?? DateTime(2000),
+        deadlinePassed = j['deadlinePassed'] == true,
+        canRequest = j['canRequest'] == true,
+        request = j['request'] is Map ? RefundRequest(asJ(j['request'])) : null;
 }
 
 // ----------------------------------------------------------------- organizer

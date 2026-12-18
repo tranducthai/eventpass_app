@@ -411,6 +411,13 @@ class FavoritesScreen extends StatefulWidget {
 class _FavoritesScreenState extends State<FavoritesScreen> with QueryMixin {
   @override
   Widget build(BuildContext context) {
+    if (!auth.isCustomer) {
+      return SignInPrompt(
+        title: tr('Sự kiện yêu thích'),
+        description: tr('Đăng nhập để lưu và xem lại các sự kiện yêu thích của bạn.'),
+        icon: Icons.favorite_border,
+      );
+    }
     final q = query('favorites/mine', favoritesApi.mine);
     final list = q.data;
     return Scaffold(

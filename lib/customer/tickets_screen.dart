@@ -6,6 +6,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 
 import '../core/api_client.dart';
 import '../core/apis.dart';
+import '../core/auth.dart';
 import '../core/files.dart';
 import '../core/format.dart';
 import '../core/i18n.dart';
@@ -14,6 +15,7 @@ import '../core/query.dart';
 import '../core/theme.dart';
 import '../widgets/ui.dart';
 import 'common.dart';
+import 'refunds.dart';
 
 enum _Tab { upcoming, ended, canceled }
 
@@ -31,6 +33,13 @@ class _TicketsScreenState extends State<TicketsScreen> with QueryMixin {
 
   @override
   Widget build(BuildContext context) {
+    if (!auth.isCustomer) {
+      return SignInPrompt(
+        title: tr('Vé của tôi'),
+        description: tr('Đăng nhập để mua vé, xem và quản lý vé của bạn.'),
+        icon: Icons.confirmation_number_outlined,
+      );
+    }
     final ordersQuery = query('orders/mine', bookingApi.myOrders);
     final tickets = query('tickets/mine', () => ticketsApi.mine()).data ?? const <Ticket>[];
     // Membership cards live on their own page; an unpaid order isn't a purchase yet.
@@ -306,20 +315,31 @@ class _TicketCard extends StatefulWidget {
   State<_TicketCard> createState() => _TicketCardState();
 }
 
-class _TicketCardState extends State<_TicketCard> with QueryMixin {
-  Future<void> _cancel() async {
+class _TicketCardState extends State<_TicketCard> with QueryMixin, ActionMixin {
+  void _refresh() {
+    for (final k in ['ticket', 'ticket-refund', 'tickets', 'order', 'orders']) {
+      queries.invalidate(k);
+    }
+  }
+
+  Future<void> _cancel(TicketRefundInfo refund) async {
+    if (refund.amount > 0) {
+      await showSheet<void>(
+        context,
+        (_) => RefundRequestSheet(ticketId: widget.ticketId, ticketLabel: widget.label, eventTitle: widget.event?.title, info: refund),
+      );
+      _refresh();
+      return;
+    }
     final done = await showCancelDialog(
       context,
       title: tr('Hủy vé {{label}}?', {'label': widget.label}),
       subtitle: widget.event?.title,
-      notes: ['${tr('Vé bị vô hiệu ngay và')} ${tr('không được hoàn tiền')}.', tr('Không thể hoàn tác sau khi hủy.')],
+      notes: [tr('Vé miễn phí: vé bị vô hiệu ngay, chỗ được mở lại cho người khác.'), tr('Không thể hoàn tác sau khi hủy.')],
       confirmLabel: tr('Xác nhận hủy vé'),
       onConfirm: () => bookingApi.cancelTicket(widget.ticketId),
     );
-    if (!done) return;
-    for (final k in ['ticket', 'tickets', 'order', 'orders']) {
-      queries.invalidate(k);
-    }
+    if (done) _refresh();
   }
 
   @override
@@ -330,6 +350,10 @@ class _TicketCardState extends State<_TicketCard> with QueryMixin {
     if (t == null) {
       return AppCard(child: q.isError ? LoadError(message: errorText(q.error), onRetry: q.refetch) : const Loading(height: 140));
     }
+    // Amount, deadline and the latest refund request.
+    final refund = query('ticket-refund/${t.id}', () => bookingApi.ticketRefund(t.id), enabled: t.status == 'ISSUED' || t.status == 'CANCELED', retries: 0).data;
+    final request = refund?.request;
+    final pending = request?.status == 'PENDING' ? request : null;
     final qr = t.qrPayload;
     final over = e != null && !e.end.isAfter(DateTime.now());
     return AppCard(
@@ -359,12 +383,15 @@ class _TicketCardState extends State<_TicketCard> with QueryMixin {
         14.h,
         Row(children: [
           Expanded(child: Text(widget.label, style: const TextStyle(fontWeight: FontWeight.w700, color: C.ink900, fontSize: 15))),
-          if (t.status != 'ISSUED') AppBadge(tr(t.statusLabel), tone: t.status == 'CANCELED' ? Tone.danger : Tone.neutral),
+          if (pending != null)
+            AppBadge(tr('Đang yêu cầu hoàn tiền'), tone: Tone.warning)
+          else if (t.status != 'ISSUED')
+            AppBadge(tr(t.statusLabel), tone: t.status == 'CANCELED' ? Tone.danger : Tone.neutral),
         ]),
         6.h,
         if (e != null) ...[
           InfoLine(tr('Sự kiện'), e.title),
-          InfoLine(tr('Thời gian'), formatDateTimeRange(e.start, e.end)),
+          InfoLine(tr('Thời gian'), refund == null ? formatDateTimeRange(e.start, e.end) : tr('Suất {{time}}', {'time': formatDateTime(refund.performanceStart)})),
           InfoLine(tr('Địa điểm'), e.isOnline ? tr('Trực tuyến · {{venueName}}', {'venueName': e.venueName}) : venueLine(e)),
         ],
         InfoLine(tr('Giá vé'), formatVnd(widget.item.price)),
@@ -376,7 +403,18 @@ class _TicketCardState extends State<_TicketCard> with QueryMixin {
           6.h,
           Muted(tr('Link chỉ dành cho người có vé — vui lòng không chia sẻ.'), size: 12, align: TextAlign.center),
         ],
-        if (t.status == 'ISSUED' && !over) ...[14.h, Btn(tr('Hủy vé'), kind: BtnKind.dangerOutline, expand: true, onTap: _cancel)],
+        if (refund != null) RefundStatus(refund, ticketIssued: t.status == 'ISSUED'),
+        if (pending != null) ...[
+          14.h,
+          Btn(tr('Rút yêu cầu, giữ vé'), kind: BtnKind.secondary, expand: true, busy: busy, onTap: () async {
+            if (await act(() => bookingApi.withdrawRefund(pending.id))) _refresh();
+          }),
+          ErrorBox(error),
+        ] else if (refund != null && t.status == 'ISSUED' && !over) ...[
+          14.h,
+          Btn(refund.deadlinePassed ? tr('Đã quá hạn hủy vé') : tr('Hủy vé'),
+              kind: BtnKind.dangerOutline, expand: true, onTap: refund.deadlinePassed ? null : () => _cancel(refund)),
+        ],
       ]),
     );
   }

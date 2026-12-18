@@ -1,6 +1,6 @@
 # EventPass — app người mua và nhà tổ chức (Flutter)
 
-App Android/iOS dùng chung backend với website EventPass (`booking-ticket-system`, nhánh `develop`, commit `583dbed`).
+App Android/iOS dùng chung backend với website EventPass (`booking-ticket-system`, nhánh `develop`, commit `22122f2`).
 Người mua và nhà tổ chức dùng chung app này; đăng nhập bằng tài khoản nào thì vào khu vực của tài khoản đó.
 App soát vé là repo riêng: `eventpass_checker`. Trang quản trị (admin) không có trong app.
 

@@ -391,6 +391,10 @@ class _RegisterScreenState extends State<RegisterScreen> with ActionMixin {
               ErrorBox(error),
               18.h,
               Btn(_organizer ? tr('Đăng ký ban tổ chức') : tr('Đăng ký'), expand: true, busy: busy, onTap: _submit),
+              if (!_organizer)
+                _GoogleButton(onDone: () {
+                  if (mounted) context.go('/');
+                }),
             ]),
           ),
         ),

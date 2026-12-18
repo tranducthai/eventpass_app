@@ -69,7 +69,7 @@
     {
      "p": [
       {
-       "k": "Không — vé đã mua không được hoàn tiền. Nếu không đi được, bạn có thể hủy vé tại mục"
+       "k": "Có — bạn gửi yêu cầu hủy vé tại mục"
       },
       {
        "s": " "
@@ -82,7 +82,7 @@
        "s": " "
       },
       {
-       "k": "(không hoàn tiền; suất vé được trả lại để người khác mua)."
+       "k": "đến 3 ngày trước suất diễn. Sau khi yêu cầu được duyệt, bạn được hoàn đủ tiền vé vào tài khoản ngân hàng đã cung cấp."
       }
      ]
     }
@@ -107,7 +107,7 @@
        "s": " "
       },
       {
-       "k": "(không hoàn tiền) để suất vé được trả lại cho người khác mua."
+       "k": "(hoàn đủ tiền vé, đến 3 ngày trước suất diễn) để suất vé được trả lại cho người khác mua."
       }
      ]
     }
